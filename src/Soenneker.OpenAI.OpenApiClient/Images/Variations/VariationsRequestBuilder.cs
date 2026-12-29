@@ -34,7 +34,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Images.Variations
         {
         }
         /// <summary>
-        /// This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
+        /// Image variations retired on May 12, 2026. Requests return HTTP 410.Use [image edits](https://developers.openai.com/api/reference/resources/images/methods/edit) with `gpt-image-2.6-flare`,a source image and a prompt describing the variation. Decode `data[0].b64_json` to save the image.The schemas below describe the historical contract.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ImagesResponse"/></returns>
         /// <param name="body">Legacy request for the retired image variations endpoint.</param>
@@ -70,7 +70,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Images.Variations
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ImagesResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ImagesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
+        /// Image variations retired on May 12, 2026. Requests return HTTP 410.Use [image edits](https://developers.openai.com/api/reference/resources/images/methods/edit) with `gpt-image-2.6-flare`,a source image and a prompt describing the variation. Decode `data[0].b64_json` to save the image.The schemas below describe the historical contract.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Legacy request for the retired image variations endpoint.</param>

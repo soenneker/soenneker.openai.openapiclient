@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Developer-provided instructions that the model should follow, regardless ofmessages sent by the user. With o1 models and newer, use `developer` messagesfor this purpose instead.
+    /// Developer-provided instructions that the model should follow, regardless of messages sent by the user.Use `developer` messages for instructions on current reasoning models.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ChatCompletionRequestMessageChatCompletionRequestSystemMessage : global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionRequestMessage, IParsable

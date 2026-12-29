@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>The type of the content part.</summary>
+    /// <summary>The text content type. Always `text`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum LiveInitialAssistantMessageItemParamContentItemOneOf1Variant_type
     {

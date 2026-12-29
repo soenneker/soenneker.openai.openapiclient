@@ -48,7 +48,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants
         {
         }
         /// <summary>
-        /// Returns a list of assistants.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Returns a list of assistants.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ListAssistantsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ListAssistantsResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ListAssistantsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create an assistant with a model and instructions.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Create an assistant with a model and instructions.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject"/></returns>
         /// <param name="body">The request body</param>
@@ -102,7 +102,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of assistants.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Returns a list of assistants.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -122,7 +122,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants
             return requestInfo;
         }
         /// <summary>
-        /// Create an assistant with a model and instructions.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Create an assistant with a model and instructions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -155,7 +155,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants
             return new global::Soenneker.OpenAI.OpenApiClient.Assistants.AssistantsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of assistants.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Returns a list of assistants.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AssistantsRequestBuilderGetQueryParameters 

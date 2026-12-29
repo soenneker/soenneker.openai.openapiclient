@@ -40,7 +40,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item
         {
         }
         /// <summary>
-        /// Delete a stored chat completion. Only Chat Completions that have beencreated with the `store` parameter set to `true` can be deleted.
+        /// Delete a stored chat completion.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionDeleted"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionDeleted>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionDeleted.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a stored chat completion. Only Chat Completions that have been createdwith the `store` parameter set to `true` will be returned.
+        /// Get a chat completion stored with `store: true` or by default throughyour project&apos;s [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -98,7 +98,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Modify a stored chat completion. Only Chat Completions that have beencreated with the `store` parameter set to `true` can be modified. Currently,the only supported modification is to update the `metadata` field.
+        /// Update the `metadata` field of a stored chat completion. This is the onlyfield you can modify.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -131,7 +131,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a stored chat completion. Only Chat Completions that have beencreated with the `store` parameter set to `true` can be deleted.
+        /// Delete a stored chat completion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -150,7 +150,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a stored chat completion. Only Chat Completions that have been createdwith the `store` parameter set to `true` will be returned.
+        /// Get a chat completion stored with `store: true` or by default throughyour project&apos;s [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -169,7 +169,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Modify a stored chat completion. Only Chat Completions that have beencreated with the `store` parameter set to `true` can be modified. Currently,the only supported modification is to update the `metadata` field.
+        /// Update the `metadata` field of a stored chat completion. This is the onlyfield you can modify.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

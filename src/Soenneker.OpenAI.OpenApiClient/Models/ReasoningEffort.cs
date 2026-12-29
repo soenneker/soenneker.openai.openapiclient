@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Constrains effort on reasoning for reasoning models. Currently supportedvalues are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.Reducing reasoning effort can result in faster responses and fewer tokensused on reasoning in a response. Not all reasoning models support everyvalue. See the[reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)for model-specific support.
+    /// Controls how much the model reasons. Lower effort can reduce latency andreasoning token use. Supported values and defaults depend on the modeland API. Values can include `none`, `minimal`, `low`, `medium`, `high`,`xhigh`, and `max`.The schema lists `medium` as the default. If you omit this field, themodel&apos;s default can be `none`. If you need `medium`, set it explicitlywhen supported. A client that inserts `medium` can enable reasoning andcause the API to reject a custom `temperature` or `top_p`.When creating a response, use `reasoning.effort`. In Chat Completions,use `reasoning_effort`. The same model can accept `max` on Responsesand reject it on Chat Completions. Chat Completions can reject anexplicit `null`. See the[reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReasoningEffort : IAdditionalDataHolder, IComposedTypeWrapper, IParsable

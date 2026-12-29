@@ -26,9 +26,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>Whether to allow, deny, or cancel the requested origin access.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessDecisionParam? Decision { get => _explicitNullValueDecision; set { _explicitNullValueDecision = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("decision"); else _explicitNullProperties?.Remove("decision"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessDecisionParam? _explicitNullValueDecision = default!;
-        /// <summary>The type of the object. Always `browser_origin_access`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessType? _explicitNullValueType = default!;
+        /// <summary>The type property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserOriginAccessParamType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserOriginAccessParamType? _explicitNullValueType = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -48,7 +48,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "decision", n => { Decision = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessDecisionParam>(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserOriginAccessParamType>(); } },
             };
         }
         /// <summary>
@@ -59,7 +59,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessDecisionParam>("decision", Decision);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserOriginAccessType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserOriginAccessParamType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

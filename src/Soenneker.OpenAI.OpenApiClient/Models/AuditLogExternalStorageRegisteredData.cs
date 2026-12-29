@@ -36,15 +36,15 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string Geography { get => _explicitNullValueGeography; set { _explicitNullValueGeography = value; AdditionalData?.Remove("geography"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("geography"); else _explicitNullProperties?.Remove("geography"); } }
         private string _explicitNullValueGeography = default!;
 #endif
-        /// <summary>The provider property</summary>
+        /// <summary>The external storage provider configuration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider? _explicitNullValueProvider = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider? _explicitNullValueProvider = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider _explicitNullValueProvider = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider _explicitNullValueProvider = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredData"/> and sets the default values.
@@ -72,7 +72,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "geography", n => { Geography = n.GetStringValue(); } },
-                { "provider", n => { Provider = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider>(global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider.CreateFromDiscriminatorValue); } },
+                { "provider", n => { Provider = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider>(global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -83,7 +83,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("geography", Geography);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExternalStorageResponseProvider>("provider", Provider);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogExternalStorageRegisteredDataProvider>("provider", Provider);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

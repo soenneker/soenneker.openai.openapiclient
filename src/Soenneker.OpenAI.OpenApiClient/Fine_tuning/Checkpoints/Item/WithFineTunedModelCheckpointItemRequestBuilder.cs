@@ -16,6 +16,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item
     public partial class WithFineTunedModelCheckpointItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The permissions property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder Permissions
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder(PathParameters, RequestAdapter);

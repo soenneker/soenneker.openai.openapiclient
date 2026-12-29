@@ -205,7 +205,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "api_key_id", n => { ApiKeyId = n.GetStringValue(); } },
                 { "api_source", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.DecisionsUsageApiSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueApiSource = default; _explicitNullProperties?.Remove("api_source"); AdditionalData["api_source"] = unknown; } else { ApiSource = parsed; AdditionalData.Remove("api_source"); } } },

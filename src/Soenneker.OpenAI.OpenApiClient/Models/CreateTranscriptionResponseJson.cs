@@ -40,7 +40,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public List<global::Soenneker.OpenAI.OpenApiClient.Models.TranscriptionLanguage> Languages { get => _explicitNullValueLanguages; set { _explicitNullValueLanguages = value; AdditionalData?.Remove("languages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("languages"); else _explicitNullProperties?.Remove("languages"); } }
         private List<global::Soenneker.OpenAI.OpenApiClient.Models.TranscriptionLanguage> _explicitNullValueLanguages = default!;
 #endif
-        /// <summary>The log probabilities of the tokens in the transcription. Only returned with the models `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` if `logprobs` is added to the `include` array.</summary>
+        /// <summary>Token log probabilities for the transcription. Returned when `include` contains`logprobs` with `response_format=json` on `gpt-transcribe` or a supportedlegacy transcription model.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateTranscriptionResponseJsonLogprobsItem>? Logprobs { get => _explicitNullValueLogprobs; set { _explicitNullValueLogprobs = value; AdditionalData?.Remove("logprobs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logprobs"); else _explicitNullProperties?.Remove("logprobs"); } }
@@ -93,7 +93,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "languages", n => { Languages = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.TranscriptionLanguage>(global::Soenneker.OpenAI.OpenApiClient.Models.TranscriptionLanguage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "logprobs", n => { Logprobs = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateTranscriptionResponseJsonLogprobsItem>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateTranscriptionResponseJsonLogprobsItem.CreateFromDiscriminatorValue)?.AsList(); } },

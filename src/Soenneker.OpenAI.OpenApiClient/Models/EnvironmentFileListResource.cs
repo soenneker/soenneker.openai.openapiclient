@@ -51,9 +51,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string Next { get => _explicitNullValueNext; set { _explicitNullValueNext = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next"); else _explicitNullProperties?.Remove("next"); } }
         private string _explicitNullValueNext = default!;
 #endif
-        /// <summary>The object type. Always `page`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFilePageObjectResource? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFilePageObjectResource? _explicitNullValueObject = default!;
+        /// <summary>The object type for a page of files in an execution environment.</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileListResourceObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileListResourceObject? _explicitNullValueObject = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -70,12 +70,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileResource>(global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileResource.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "has_more", n => { HasMore = n.GetBoolValue(); } },
                 { "next", n => { Next = n.GetStringValue(); } },
-                { "object", n => { Object = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFilePageObjectResource>(); } },
+                { "object", n => { Object = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileListResourceObject>(); } },
             };
         }
         /// <summary>
@@ -88,7 +88,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileResource>("data", Data);
             writer.WriteBoolValue("has_more", HasMore);
             writer.WriteStringValue("next", Next);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFilePageObjectResource>("object", Object);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.EnvironmentFileListResourceObject>("object", Object);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

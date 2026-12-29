@@ -59,7 +59,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Set the background of the generated image(s). This parameter is only supported forthe GPT image models. Must be one of `transparent`, `opaque`, or `auto` (defaultvalue). When `auto` is used, the model will automatically determine the bestbackground for the image.`gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08`snapshots, support `opaque` and `transparent` backgrounds. Transparent backgroundsare available for supported GPT Image models. For `gpt-image-2` and`gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`,set the output format to `png` or `webp`.</summary>
+        /// <summary>Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestBackground? Background { get => _explicitNullValueBackground; set { _explicitNullValueBackground = value; AdditionalData?.Remove("background"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("background"); else _explicitNullProperties?.Remove("background"); } }
@@ -85,7 +85,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.</summary>
         public int? FrameDurationMs { get => _explicitNullValueFrameDurationMs; set { _explicitNullValueFrameDurationMs = value; AdditionalData?.Remove("frame_duration_ms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("frame_duration_ms"); else _explicitNullProperties?.Remove("frame_duration_ms"); } }
         private int? _explicitNullValueFrameDurationMs = default!;
-        /// <summary>The GPT image model to use for image generation. Specify a model explicitly.Supported models include `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-2`,`gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,`gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,`gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`,and `chatgpt-image-latest`.`gpt-image-1` was shut down on October 23, 2026. Use`gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.</summary>
+        /// <summary>Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.Specify the model explicitly.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
@@ -112,15 +112,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public int? OutputCompression { get => _explicitNullValueOutputCompression; set { _explicitNullValueOutputCompression = value; AdditionalData?.Remove("output_compression"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_compression"); else _explicitNullProperties?.Remove("output_compression"); } }
         private int? _explicitNullValueOutputCompression = default!;
         /// <summary>The format in which the generated images are returned. This parameter is only supported for the GPT image models.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat? OutputFormat { get => _explicitNullValueOutputFormat; set { _explicitNullValueOutputFormat = value; AdditionalData?.Remove("output_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_format"); else _explicitNullProperties?.Remove("output_format"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat? _explicitNullValueOutputFormat = default!;
-#nullable restore
-#else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat OutputFormat { get => _explicitNullValueOutputFormat; set { _explicitNullValueOutputFormat = value; AdditionalData?.Remove("output_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_format"); else _explicitNullProperties?.Remove("output_format"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat _explicitNullValueOutputFormat = default!;
-#endif
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ImagesApiOutputFormat? OutputFormat { get => _explicitNullValueOutputFormat; set { _explicitNullValueOutputFormat = value; AdditionalData?.Remove("output_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_format"); else _explicitNullProperties?.Remove("output_format"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ImagesApiOutputFormat? _explicitNullValueOutputFormat = default!;
         /// <summary>The number of partial images to generate. This parameter is used forstreaming responses that return partial images. Value must be between 0 and 3.When set to 0, the response will be a single image sent in one streaming event.Note that the final image may be sent before the full number of partial imagesare generated if the full image is generated more quickly.</summary>
         public int? PartialImages { get => _explicitNullValuePartialImages; set { _explicitNullValuePartialImages = value; AdditionalData?.Remove("partial_images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partial_images"); else _explicitNullProperties?.Remove("partial_images"); } }
         private int? _explicitNullValuePartialImages = default!;
@@ -134,7 +127,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string Prompt { get => _explicitNullValuePrompt; set { _explicitNullValuePrompt = value; AdditionalData?.Remove("prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt"); else _explicitNullProperties?.Remove("prompt"); } }
         private string _explicitNullValuePrompt = default!;
 #endif
-        /// <summary>The quality of the image that will be generated.- `auto` (default value) will automatically select the best quality for the given  model.- `high`, `medium` and `low` are supported for the GPT image models.- `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08`  snapshots, also support `xhigh` and `max`.</summary>
+        /// <summary>Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestQuality? Quality { get => _explicitNullValueQuality; set { _explicitNullValueQuality = value; AdditionalData?.Remove("quality"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("quality"); else _explicitNullProperties?.Remove("quality"); } }
@@ -165,15 +158,15 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string SafetyIdentifier { get => _explicitNullValueSafetyIdentifier; set { _explicitNullValueSafetyIdentifier = value; AdditionalData?.Remove("safety_identifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safety_identifier"); else _explicitNullProperties?.Remove("safety_identifier"); } }
         private string _explicitNullValueSafetyIdentifier = default!;
 #endif
-        /// <summary>The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model&apos;s current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.</summary>
+        /// <summary>Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizesuntil their scheduled shutdown on February 10, 2027.Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must bebetween 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,resolutions above `2560x1440` are experimental.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize? Size { get => _explicitNullValueSize; set { _explicitNullValueSize = value; AdditionalData?.Remove("size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("size"); else _explicitNullProperties?.Remove("size"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize? _explicitNullValueSize = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize? Size { get => _explicitNullValueSize; set { _explicitNullValueSize = value; AdditionalData?.Remove("size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("size"); else _explicitNullProperties?.Remove("size"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize? _explicitNullValueSize = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize Size { get => _explicitNullValueSize; set { _explicitNullValueSize = value; AdditionalData?.Remove("size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("size"); else _explicitNullProperties?.Remove("size"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize _explicitNullValueSize = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize Size { get => _explicitNullValueSize; set { _explicitNullValueSize = value; AdditionalData?.Remove("size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("size"); else _explicitNullProperties?.Remove("size"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize _explicitNullValueSize = default!;
 #endif
         /// <summary>Generate the image in streaming mode. Defaults to `false`. See the[Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.This parameter is only supported for the GPT image models.</summary>
         public bool? Stream { get => _explicitNullValueStream; set { _explicitNullValueStream = value; AdditionalData?.Remove("stream"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stream"); else _explicitNullProperties?.Remove("stream"); } }
@@ -189,7 +182,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestStyle Style { get => _explicitNullValueStyle; set { _explicitNullValueStyle = value; AdditionalData?.Remove("style"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("style"); else _explicitNullProperties?.Remove("style"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestStyle _explicitNullValueStyle = default!;
 #endif
-        /// <summary>Selects the model and reasoning effort used to author SVG output. Requires output_format=svg and access to SVG model selection. When model selection is enabled, supply svg.model. When model selection is disabled, omit this object. The top-level model selects the image model that creates the reference image. SVG generation requires n=1 and does not support streaming, partial images, prompt_rewriter, or output_compression. SVG edits are not supported.</summary>
+        /// <summary>Selects the model and reasoning effort used to author SVG output. Requires output_format=svg and access to SVG model selection. When model selection is enabled, supply svg.model. When model selection is disabled, omit this object. The top-level model selects the image model that creates the reference image. SVG generation requires n=1 and does not support streaming, partial images, prompt_rewriter, or output_compression.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.Svg? Svg { get => _explicitNullValueSvg; set { _explicitNullValueSvg = value; AdditionalData?.Remove("svg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("svg"); else _explicitNullProperties?.Remove("svg"); } }
@@ -237,7 +230,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "background", n => { Background = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestBackground>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestBackground.CreateFromDiscriminatorValue); } },
                 { "complexity", n => { Complexity = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.Complexity>(global::Soenneker.OpenAI.OpenApiClient.Models.Complexity.CreateFromDiscriminatorValue); } },
@@ -247,13 +240,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "moderation", n => { Moderation = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestModeration>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestModeration.CreateFromDiscriminatorValue); } },
                 { "n", n => { N = n.GetIntValue(); } },
                 { "output_compression", n => { OutputCompression = n.GetIntValue(); } },
-                { "output_format", n => { OutputFormat = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat.CreateFromDiscriminatorValue); } },
+                { "output_format", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ImagesApiOutputFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOutputFormat = default; _explicitNullProperties?.Remove("output_format"); AdditionalData["output_format"] = unknown; } else { OutputFormat = parsed; AdditionalData.Remove("output_format"); } } },
                 { "partial_images", n => { PartialImages = n.GetIntValue(); } },
                 { "prompt", n => { Prompt = n.GetStringValue(); } },
                 { "quality", n => { Quality = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestQuality>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestQuality.CreateFromDiscriminatorValue); } },
                 { "response_format", n => { ResponseFormat = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestResponseFormat>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestResponseFormat.CreateFromDiscriminatorValue); } },
                 { "safety_identifier", n => { SafetyIdentifier = n.GetStringValue(); } },
-                { "size", n => { Size = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize.CreateFromDiscriminatorValue); } },
+                { "size", n => { Size = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize.CreateFromDiscriminatorValue); } },
                 { "stream", n => { Stream = n.GetBoolValue(); } },
                 { "style", n => { Style = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestStyle>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestStyle.CreateFromDiscriminatorValue); } },
                 { "svg", n => { Svg = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.Svg>(global::Soenneker.OpenAI.OpenApiClient.Models.Svg.CreateFromDiscriminatorValue); } },
@@ -275,13 +268,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestModeration>("moderation", Moderation);
             writer.WriteIntValue("n", N);
             writer.WriteIntValue("output_compression", OutputCompression);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestOutputFormat>("output_format", OutputFormat);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ImagesApiOutputFormat>("output_format", OutputFormat);
             writer.WriteIntValue("partial_images", PartialImages);
             writer.WriteStringValue("prompt", Prompt);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestQuality>("quality", Quality);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestResponseFormat>("response_format", ResponseFormat);
             writer.WriteStringValue("safety_identifier", SafetyIdentifier);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestSize>("size", Size);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageEditRequestSize>("size", Size);
             writer.WriteBoolValue("stream", Stream);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateImageRequestStyle>("style", Style);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.Svg>("svg", Svg);

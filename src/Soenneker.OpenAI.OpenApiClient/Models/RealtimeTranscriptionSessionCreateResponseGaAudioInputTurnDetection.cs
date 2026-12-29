@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Configuration for turn detection. For `gpt-realtime-whisper`, this must be `null`; VAD is not supported.
+    /// Turn detection settings. This field is `null` for `gpt-live-transcribe` and`gpt-realtime-whisper` because these models do not support voice activity detection.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RealtimeTranscriptionSessionCreateResponseGaAudioInputTurnDetection : IAdditionalDataHolder, IParsable
@@ -74,7 +74,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "prefix_padding_ms", n => { PrefixPaddingMs = n.GetIntValue(); } },
                 { "silence_duration_ms", n => { SilenceDurationMs = n.GetIntValue(); } },

@@ -35,7 +35,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The format to return the embeddings in. Can be either `float` or [`base64`](https://pypi.org/project/pybase64/).</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEmbeddingRequestEncodingFormat? EncodingFormat { get => _explicitNullValueEncodingFormat; set { _explicitNullValueEncodingFormat = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encoding_format"); else _explicitNullProperties?.Remove("encoding_format"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEmbeddingRequestEncodingFormat? _explicitNullValueEncodingFormat = default!;
-        /// <summary>Input text to embed, encoded as a string or array of tokens. To embed multiple inputs in a single request, pass an array of strings or array of token arrays. The input must not exceed the max input tokens for the model (8192 tokens for all embedding models), cannot be an empty string, and any array must be 2048 dimensions or less. [Example Python code](https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken) for counting tokens. In addition to the per-input token limit, all embedding models enforce a maximum of 300,000 tokens summed across all inputs in a single request.</summary>
+        /// <summary>To [embed one input](https://developers.openai.com/api/docs/guides/embeddings#how-to-get-embeddings),send a nonempty string or a nonempty array of token IDs. For a batch,send 1 to 2,048 inputs. Send strings and token arrays in separate batches.If you split a batch, keep a list of the original input positions foreach request. Use the result&apos;s `index` to look up the original positionin that request&apos;s list.Limit each input to 8,192 tokens and the sum across all inputs to300,000 tokens per request. See [how to count tokens in Python](https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEmbeddingRequestInput? Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
@@ -45,7 +45,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEmbeddingRequestInput Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEmbeddingRequestInput _explicitNullValueInput = default!;
 #endif
-        /// <summary>ID of the model to use. You can use the [List models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.</summary>
+        /// <summary>Use `text-embedding-3-small` for general use or `text-embedding-3-large` for higher-quality retrieval.When changing embedding models, re-embed the corpus and queries with the same model.See the [embeddings guide](https://developers.openai.com/api/docs/guides/embeddings).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
@@ -81,7 +81,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "dimensions", n => { Dimensions = n.GetIntValue(); } },
                 { "encoding_format", n => { EncodingFormat = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEmbeddingRequestEncodingFormat>(); } },

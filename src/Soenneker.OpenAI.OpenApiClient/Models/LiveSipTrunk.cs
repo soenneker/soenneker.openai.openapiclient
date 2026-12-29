@@ -18,6 +18,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("audio_codec_preferences") is null) { _explicitNullValueAudioCodecPreferences = default!; _explicitNullProperties?.Remove("audio_codec_preferences"); }
+            else if (parseNode.GetChildNode("audio_codec_preferences") is { } nullNodeAudioCodecPreferences && nullNodeAudioCodecPreferences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AudioCodecPreferences = null;
             if (parseNode.GetChildNode("auth") is null) { _explicitNullValueAuth = default!; _explicitNullProperties?.Remove("auth"); }
             else if (parseNode.GetChildNode("auth") is { } nullNodeAuth && nullNodeAuth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Auth = null;
             if (parseNode.GetChildNode("caller_number") is null) { _explicitNullValueCallerNumber = default!; _explicitNullProperties?.Remove("caller_number"); }
@@ -26,6 +28,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("provider_url") is { } nullNodeProviderUrl && nullNodeProviderUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProviderUrl = null;
         }
 
+        /// <summary>Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AudioCodecPreferences { get => _explicitNullValueAudioCodecPreferences; set { _explicitNullValueAudioCodecPreferences = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audio_codec_preferences"); else _explicitNullProperties?.Remove("audio_codec_preferences"); } }
+        private List<string>? _explicitNullValueAudioCodecPreferences = default!;
+#nullable restore
+#else
+        public List<string> AudioCodecPreferences { get => _explicitNullValueAudioCodecPreferences; set { _explicitNullValueAudioCodecPreferences = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audio_codec_preferences"); else _explicitNullProperties?.Remove("audio_codec_preferences"); } }
+        private List<string> _explicitNullValueAudioCodecPreferences = default!;
+#endif
         /// <summary>Credentials for SIP Digest authentication with your trunk provider.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,8 +84,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "audio_codec_preferences", n => { AudioCodecPreferences = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "auth", n => { Auth = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveSipTrunkAuth>(global::Soenneker.OpenAI.OpenApiClient.Models.LiveSipTrunkAuth.CreateFromDiscriminatorValue); } },
                 { "caller_number", n => { CallerNumber = n.GetStringValue(); } },
                 { "provider_url", n => { ProviderUrl = n.GetStringValue(); } },
@@ -86,6 +99,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("audio_codec_preferences", AudioCodecPreferences);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveSipTrunkAuth>("auth", Auth);
             writer.WriteStringValue("caller_number", CallerNumber);
             writer.WriteStringValue("provider_url", ProviderUrl);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

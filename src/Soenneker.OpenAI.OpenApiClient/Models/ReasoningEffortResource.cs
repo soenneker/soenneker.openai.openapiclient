@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>The amount of reasoning effort used by an agent.</summary>
+    /// <summary>The amount of reasoning effort used by an agent. `persistent` indicates persistent reasoning in a V2 session.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ReasoningEffortResource
     {
@@ -34,6 +34,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         [EnumMember(Value = "max")]
         #pragma warning disable CS1591
         Max,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "persistent")]
+        #pragma warning disable CS1591
+        Persistent,
         #pragma warning restore CS1591
     }
 }

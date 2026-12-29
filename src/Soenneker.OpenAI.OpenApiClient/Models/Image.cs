@@ -20,6 +20,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("b64_json") is null) { _explicitNullValueB64Json = default!; _explicitNullProperties?.Remove("b64_json"); }
             else if (parseNode.GetChildNode("b64_json") is { } nullNodeB64Json && nullNodeB64Json.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) B64Json = null;
+            if (parseNode.GetChildNode("encrypted_edit_state") is null) { _explicitNullValueEncryptedEditState = default!; _explicitNullProperties?.Remove("encrypted_edit_state"); }
+            else if (parseNode.GetChildNode("encrypted_edit_state") is { } nullNodeEncryptedEditState && nullNodeEncryptedEditState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptedEditState = null;
             if (parseNode.GetChildNode("revised_prompt") is null) { _explicitNullValueRevisedPrompt = default!; _explicitNullProperties?.Remove("revised_prompt"); }
             else if (parseNode.GetChildNode("revised_prompt") is { } nullNodeRevisedPrompt && nullNodeRevisedPrompt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RevisedPrompt = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
@@ -37,6 +39,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public string B64Json { get => _explicitNullValueB64Json; set { _explicitNullValueB64Json = value; AdditionalData?.Remove("b64_json"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("b64_json"); else _explicitNullProperties?.Remove("b64_json"); } }
         private string _explicitNullValueB64Json = default!;
+#endif
+        /// <summary>Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EncryptedEditState { get => _explicitNullValueEncryptedEditState; set { _explicitNullValueEncryptedEditState = value; AdditionalData?.Remove("encrypted_edit_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encrypted_edit_state"); else _explicitNullProperties?.Remove("encrypted_edit_state"); } }
+        private string? _explicitNullValueEncryptedEditState = default!;
+#nullable restore
+#else
+        public string EncryptedEditState { get => _explicitNullValueEncryptedEditState; set { _explicitNullValueEncryptedEditState = value; AdditionalData?.Remove("encrypted_edit_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encrypted_edit_state"); else _explicitNullProperties?.Remove("encrypted_edit_state"); } }
+        private string _explicitNullValueEncryptedEditState = default!;
 #endif
         /// <summary>The revised prompt used to generate the image, for models that support prompt revision. Not returned by GPT image models.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,9 +93,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "b64_json", n => { B64Json = n.GetStringValue(); } },
+                { "encrypted_edit_state", n => { EncryptedEditState = n.GetStringValue(); } },
                 { "revised_prompt", n => { RevisedPrompt = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -96,6 +109,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("b64_json", B64Json);
+            writer.WriteStringValue("encrypted_edit_state", EncryptedEditState);
             writer.WriteStringValue("revised_prompt", RevisedPrompt);
             writer.WriteStringValue("url", Url);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

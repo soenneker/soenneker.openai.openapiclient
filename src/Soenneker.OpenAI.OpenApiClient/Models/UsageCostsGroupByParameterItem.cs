@@ -24,9 +24,17 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         ApiKeyId,
         #pragma warning restore CS1591
+        [EnumMember(Value = "model_family")]
+        #pragma warning disable CS1591
+        ModelFamily,
+        #pragma warning restore CS1591
         [EnumMember(Value = "api_source")]
         #pragma warning disable CS1591
         ApiSource,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "completion_window")]
+        #pragma warning disable CS1591
+        CompletionWindow,
         #pragma warning restore CS1591
     }
 }

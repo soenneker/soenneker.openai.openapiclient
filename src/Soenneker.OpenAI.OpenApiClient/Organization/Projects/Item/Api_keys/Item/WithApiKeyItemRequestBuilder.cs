@@ -22,7 +22,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithApiKeyItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys/{apiKeyId}", pathParameters)
+        public WithApiKeyItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys/{apiKeyId}{?include_disabled*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithApiKeyItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys/{apiKeyId}", rawUrl)
+        public WithApiKeyItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys/{apiKeyId}{?include_disabled*}", rawUrl)
         {
         }
         /// <summary>
@@ -65,7 +65,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyDeleteResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyDeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves an API key in the project.
+        /// Retrieves an API key&apos;s current retained metadata in the project.Set `include_disabled=true` to retrieve disabled or revoked keys, or activekeys whose owners have lost project access. Revoked keys return`status: &quot;inactive&quot;`. Without this option, existing not-found responses arepreserved. Keys whose owner or redacted value is no longer retained return`404` even when `include_disabled=true`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,11 +76,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey?> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Item.WithApiKeyItemRequestBuilder.WithApiKeyItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Item.WithApiKeyItemRequestBuilder.WithApiKeyItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -96,7 +96,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including aservice-account-owned key. Requires permission to write project API keys.Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stayunchanged; neither field accepts `null`. Both changes are saved together.`scopes` replaces the key&apos;s scope restrictions using the same scope identifiersas the dashboard. An empty array means All permissions, subject to the owner&apos;seffective access; it does not mean no access. Use `[&quot;api.all.read&quot;]` for read-onlyaccess or specific scopes such as `[&quot;api.files.read&quot;]` for restricted access.This does not change user or service-account roles or grant admin permissions.Scope changes follow the same authentication-cache propagation as dashboard edits.Provide `expires_in_seconds` to set the expiration relative to this request.The value must satisfy the organization&apos;s and project&apos;s expiry policies.Expired keys cannot be updated. Retrying resets the expiration relative tothe new request. The response contains only the redacted key, not its secret.
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existingproject API key, including keys owned by service accounts. Requirespermission to write project API keys.Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.`scopes` replaces the key&apos;s scope restrictions using the same scope identifiersas the dashboard. An empty array means All permissions, subject to the owner&apos;seffective access; it does not mean no access. Use `[&quot;api.all.read&quot;]` for read-onlyaccess or specific scopes such as `[&quot;api.files.read&quot;]` for restricted access.This does not change user or service-account roles or grant admin permissions.Scope changes follow the same authentication-cache propagation as dashboard edits.Provide `expires_in_seconds` to set the expiration relative to this request.The value must satisfy the organization&apos;s and project&apos;s expiry policies.Expired keys cannot be updated. Retrying resets the expiration relative tothe new request. The response contains only the redacted key, not its secret.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey"/></returns>
         /// <param name="body">The request body</param>
@@ -148,17 +148,17 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
             return requestInfo;
         }
         /// <summary>
-        /// Retrieves an API key in the project.
+        /// Retrieves an API key&apos;s current retained metadata in the project.Set `include_disabled=true` to retrieve disabled or revoked keys, or activekeys whose owners have lost project access. Revoked keys return`status: &quot;inactive&quot;`. Without this option, existing not-found responses arepreserved. Keys whose owner or redacted value is no longer retained return`404` even when `include_disabled=true`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Item.WithApiKeyItemRequestBuilder.WithApiKeyItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Item.WithApiKeyItemRequestBuilder.WithApiKeyItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -167,7 +167,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
             return requestInfo;
         }
         /// <summary>
-        /// Updates the scopes and/or expiration of an existing API key in the project, including aservice-account-owned key. Requires permission to write project API keys.Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stayunchanged; neither field accepts `null`. Both changes are saved together.`scopes` replaces the key&apos;s scope restrictions using the same scope identifiersas the dashboard. An empty array means All permissions, subject to the owner&apos;seffective access; it does not mean no access. Use `[&quot;api.all.read&quot;]` for read-onlyaccess or specific scopes such as `[&quot;api.files.read&quot;]` for restricted access.This does not change user or service-account roles or grant admin permissions.Scope changes follow the same authentication-cache propagation as dashboard edits.Provide `expires_in_seconds` to set the expiration relative to this request.The value must satisfy the organization&apos;s and project&apos;s expiry policies.Expired keys cannot be updated. Retrying resets the expiration relative tothe new request. The response contains only the redacted key, not its secret.
+        /// Updates the scopes, expiration, or monthly hard spend limit of an existingproject API key, including keys owned by service accounts. Requirespermission to write project API keys.Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.`scopes` replaces the key&apos;s scope restrictions using the same scope identifiersas the dashboard. An empty array means All permissions, subject to the owner&apos;seffective access; it does not mean no access. Use `[&quot;api.all.read&quot;]` for read-onlyaccess or specific scopes such as `[&quot;api.files.read&quot;]` for restricted access.This does not change user or service-account roles or grant admin permissions.Scope changes follow the same authentication-cache propagation as dashboard edits.Provide `expires_in_seconds` to set the expiration relative to this request.The value must satisfy the organization&apos;s and project&apos;s expiry policies.Expired keys cannot be updated. Retrying resets the expiration relative tothe new request. The response contains only the redacted key, not its secret.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -196,6 +196,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Ite
         public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Item.WithApiKeyItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Item.WithApiKeyItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Retrieves an API key&apos;s current retained metadata in the project.Set `include_disabled=true` to retrieve disabled or revoked keys, or activekeys whose owners have lost project access. Revoked keys return`status: &quot;inactive&quot;`. Without this option, existing not-found responses arepreserved. Keys whose owner or redacted value is no longer retained return`404` even when `include_disabled=true`.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithApiKeyItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Allow retrieval of disabled or revoked keys with retained owner and redacted metadata. Also returns active keys whose owners have lost project access; their `owner_project_access` is `inactive`. Defaults to `false`, preserving existing not-found responses.</summary>
+            [QueryParameter("include_disabled")]
+            public bool? IncludeDisabled { get; set; }
         }
     }
 }

@@ -26,7 +26,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The payload used to update the project.</summary>
+        /// <summary>The payload used to update the project. For Daybreak access changes made in the dashboard, `daybreak_blue_enabled` and `daybreak_red_enabled` are the new boolean settings. Enabling Daybreak Red also enables Daybreak Blue. Compare each value with the same field in the event&apos;s `previous` object to see what changed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.AuditLogProjectUpdatedChangesRequested? ChangesRequested { get => _explicitNullValueChangesRequested; set { _explicitNullValueChangesRequested = value; AdditionalData?.Remove("changes_requested"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changes_requested"); else _explicitNullProperties?.Remove("changes_requested"); } }

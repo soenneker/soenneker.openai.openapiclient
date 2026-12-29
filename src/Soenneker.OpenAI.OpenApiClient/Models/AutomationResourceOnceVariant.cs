@@ -31,6 +31,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("object") is null) { _explicitNullValueObject = default!; _explicitNullProperties?.Remove("object"); }
             else if (parseNode.GetChildNode("object") is { } nullNodeObject && nullNodeObject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Object = null;
+            if (parseNode.GetChildNode("pause_reason") is null) { _explicitNullValuePauseReason = default!; _explicitNullProperties?.Remove("pause_reason"); }
+            else if (parseNode.GetChildNode("pause_reason") is { } nullNodePauseReason && nullNodePauseReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PauseReason = null;
             if (parseNode.GetChildNode("run_at") is null) { _explicitNullValueRunAt = default!; _explicitNullProperties?.Remove("run_at"); }
             else if (parseNode.GetChildNode("run_at") is { } nullNodeRunAt && nullNodeRunAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RunAt = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -83,8 +85,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>Always `agent.automation`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentAutomationObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentAutomationObject? _explicitNullValueObject = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceObject? _explicitNullValueObject = default!;
+        /// <summary>Why the service paused this schedule, or null for other schedules.</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOncePauseReasonAnyOf1? PauseReason { get => _explicitNullValuePauseReason; set { _explicitNullValuePauseReason = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pause_reason"); else _explicitNullProperties?.Remove("pause_reason"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOncePauseReasonAnyOf1? _explicitNullValuePauseReason = default!;
         /// <summary>The Unix timestamp, in seconds, of the scheduled occurrence.</summary>
         public long? RunAt { get => _explicitNullValueRunAt; set { _explicitNullValueRunAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_at"); else _explicitNullProperties?.Remove("run_at"); } }
         private long? _explicitNullValueRunAt = default!;
@@ -124,7 +129,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceMetadataProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceMetadataProperty.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "object", n => { Object = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentAutomationObject>(); } },
+                { "object", n => { Object = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceObject>(); } },
+                { "pause_reason", n => { PauseReason = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOncePauseReasonAnyOf1>(); } },
                 { "run_at", n => { RunAt = n.GetLongValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.OnceAutomationStatusResource>(); } },
                 { "target", n => { Target = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationTargetResource>(global::Soenneker.OpenAI.OpenApiClient.Models.AutomationTargetResource.CreateFromDiscriminatorValue); } },
@@ -143,7 +149,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceMetadataProperty>("metadata", Metadata);
             writer.WriteStringValue("name", Name);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentAutomationObject>("object", Object);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOnceObject>("object", Object);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationResourceOncePauseReasonAnyOf1>("pause_reason", PauseReason);
             writer.WriteLongValue("run_at", RunAt);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.OnceAutomationStatusResource>("status", Status);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationTargetResource>("target", Target);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

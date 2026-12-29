@@ -97,7 +97,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "attributes", n => { Attributes = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaVectorStoreFileAttributes>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaVectorStoreFileAttributes.CreateFromDiscriminatorValue); } },
                 { "file_id", n => { FileId = n.GetStringValue(); } },

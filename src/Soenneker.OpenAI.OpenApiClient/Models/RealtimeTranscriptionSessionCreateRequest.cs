@@ -65,7 +65,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.AudioTranscription InputAudioTranscription { get => _explicitNullValueInputAudioTranscription; set { _explicitNullValueInputAudioTranscription = value; AdditionalData?.Remove("input_audio_transcription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_audio_transcription"); else _explicitNullProperties?.Remove("input_audio_transcription"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.AudioTranscription _explicitNullValueInputAudioTranscription = default!;
 #endif
-        /// <summary>Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.</summary>
+        /// <summary>Set `turn_detection` to `null` to disable voice activity detection (VAD).On a session update, omitting this field preserves the current settingfor models that support VAD. Switching to `gpt-live-transcribe`disables VAD even when you omit this field.Server VAD detects when speech starts and stops based on audio volume.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.RealtimeTranscriptionSessionCreateRequestTurnDetection? TurnDetection { get => _explicitNullValueTurnDetection; set { _explicitNullValueTurnDetection = value; AdditionalData?.Remove("turn_detection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("turn_detection"); else _explicitNullProperties?.Remove("turn_detection"); } }
@@ -98,7 +98,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "include", n => { Include = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.ItemInputAudioTranscriptionLogprobsItem>()?.AsList(); } },
                 { "input_audio_format", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.RealtimeTranscriptionSessionCreateRequestInputAudioFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInputAudioFormat = default; _explicitNullProperties?.Remove("input_audio_format"); AdditionalData["input_audio_format"] = unknown; } else { InputAudioFormat = parsed; AdditionalData.Remove("input_audio_format"); } } },

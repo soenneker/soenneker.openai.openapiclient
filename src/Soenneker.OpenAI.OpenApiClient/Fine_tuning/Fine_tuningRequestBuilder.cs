@@ -28,6 +28,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning
             get => new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.CheckpointsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The jobs property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder Jobs
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder(PathParameters, RequestAdapter);

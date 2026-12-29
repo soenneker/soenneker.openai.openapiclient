@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// An object specifying the format that the model must output.Configuring `{ &quot;type&quot;: &quot;json_schema&quot; }` enables Structured Outputs,which ensures the model will match your supplied JSON schema. Learn more in the[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).The default format is `{ &quot;type&quot;: &quot;text&quot; }` with no additional options.**Not recommended for gpt-4o and newer models:**Setting to `{ &quot;type&quot;: &quot;json_object&quot; }` enables the older JSON mode, whichensures the message the model generates is valid JSON. Using `json_schema`is preferred for models that support it.
+    /// An object specifying the format that the model must output.Configuring `{ &quot;type&quot;: &quot;json_schema&quot; }` enables Structured Outputs,which ensures the model will match your supplied JSON schema. Learn more in the[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).The default format is `{ &quot;type&quot;: &quot;text&quot; }` with no additional options.Setting to `{ &quot;type&quot;: &quot;json_object&quot; }` enables the older JSON mode, whichensures the message the model generates is valid JSON. Using `json_schema`is preferred for models that support it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaTextResponseFormatConfiguration : IAdditionalDataHolder, IParsable

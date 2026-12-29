@@ -5,7 +5,9 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenAI.OpenApiClient.Agents.Automations;
 using Soenneker.OpenAI.OpenApiClient.Agents.Environments;
+using Soenneker.OpenAI.OpenApiClient.Agents.History_stores;
 using Soenneker.OpenAI.OpenApiClient.Agents.Item;
+using Soenneker.OpenAI.OpenApiClient.Agents.Memory_stores;
 using Soenneker.OpenAI.OpenApiClient.Agents.Sessions;
 using Soenneker.OpenAI.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -30,6 +32,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Agents
         public global::Soenneker.OpenAI.OpenApiClient.Agents.Environments.EnvironmentsRequestBuilder Environments
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Agents.Environments.EnvironmentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The history_stores property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Agents.History_stores.History_storesRequestBuilder History_stores
+        {
+            get => new global::Soenneker.OpenAI.OpenApiClient.Agents.History_stores.History_storesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The memory_stores property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Agents.Memory_stores.Memory_storesRequestBuilder Memory_stores
+        {
+            get => new global::Soenneker.OpenAI.OpenApiClient.Agents.Memory_stores.Memory_storesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sessions property</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Agents.Sessions.SessionsRequestBuilder Sessions
@@ -75,6 +87,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Agents
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -94,6 +107,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Agents
                 { "403", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -113,6 +127,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Agents
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -133,6 +148,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Agents
                 { "403", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse2.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

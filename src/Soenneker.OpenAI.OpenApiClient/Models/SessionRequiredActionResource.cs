@@ -55,6 +55,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 "computer_use_approval_request" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionRequiredActionResourceComputerUseApprovalRequestVariant(),
                 "environment_connection" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionRequiredActionResourceEnvironmentConnectionVariant(),
                 "function_call" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionRequiredActionResourceFunctionCallVariant(),
+                "mcp_approval_request" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionRequiredActionResourceMcpApprovalRequestVariant(),
                 _ => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionRequiredActionResource(),
             };
         }

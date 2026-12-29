@@ -39,8 +39,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamEventType? EventType { get => _explicitNullValueEventType; set { _explicitNullValueEventType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_type"); else _explicitNullProperties?.Remove("event_type"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamEventType? _explicitNullValueEventType = default!;
         /// <summary>The type property</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.DecisionsType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.DecisionsType? _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamType? _explicitNullValueType = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -61,7 +61,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             {
                 { "decisions", n => { Decisions = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionQuestionsInputParam>(global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionQuestionsInputParam.CreateFromDiscriminatorValue); } },
                 { "event_type", n => { EventType = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamEventType>(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.DecisionsType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamType>(); } },
             };
         }
         /// <summary>
@@ -73,7 +73,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionQuestionsInputParam>("decisions", Decisions);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamEventType>("event_type", EventType);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.DecisionsType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParamType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

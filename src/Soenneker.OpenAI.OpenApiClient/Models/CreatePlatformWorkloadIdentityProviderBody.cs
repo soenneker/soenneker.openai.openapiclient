@@ -91,8 +91,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>The type property</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.OidcType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.OidcType? _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyType? _explicitNullValueType = default!;
         /// <summary>The verification property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -126,7 +126,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "attribute_transformations", n => { AttributeTransformations = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.TransformationParam>(global::Soenneker.OpenAI.OpenApiClient.Models.TransformationParam.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "audience", n => { Audience = n.GetStringValue(); } },
@@ -134,7 +134,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "issuer", n => { Issuer = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.OidcType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
                 { "verification", n => { Verification = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyVerification>(global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyVerification.CreateFromDiscriminatorValue); } },
             };
         }
@@ -151,7 +151,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("issuer", Issuer);
             writer.WriteStringValue("name", Name);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.OidcType>("type", Type);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyType>("type", Type);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreatePlatformWorkloadIdentityProviderBodyVerification>("verification", Verification);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -21,6 +21,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps
         /// <summary>Gets an item from the Soenneker.OpenAI.OpenApiClient.threads.item.runs.item.steps.item collection</summary>
         /// <param name="position">The ID of the run step to retrieve.</param>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.Item.WithStepItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.Item.WithStepItemRequestBuilder this[string position]
         {
             get
@@ -47,12 +48,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps
         {
         }
         /// <summary>
-        /// Returns a list of run steps belonging to a run.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Returns a list of run steps belonging to a run.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ListRunStepsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ListRunStepsResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.StepsRequestBuilder.StepsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -72,10 +74,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ListRunStepsResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ListRunStepsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of run steps belonging to a run.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Returns a list of run steps belonging to a run.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.StepsRequestBuilder.StepsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -95,12 +98,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.StepsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.StepsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Runs.Item.Steps.StepsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of run steps belonging to a run.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Returns a list of run steps belonging to a run.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StepsRequestBuilderGetQueryParameters 

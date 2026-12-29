@@ -48,8 +48,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private List<global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyDomainSecretParam> _explicitNullValueDomainSecrets = default!;
 #endif
         /// <summary>Allow outbound network access only to specified domains. Always `allowlist`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.AllowlistType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.AllowlistType? _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyAllowlistParamType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyAllowlistParamType? _explicitNullValueType = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyAllowlistParam"/> and sets the default values.
         /// </summary>
@@ -77,7 +77,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             {
                 { "allowed_domains", n => { AllowedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "domain_secrets", n => { DomainSecrets = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyDomainSecretParam>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyDomainSecretParam.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AllowlistType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyAllowlistParamType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
         /// <summary>
@@ -89,7 +89,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowed_domains", AllowedDomains);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyDomainSecretParam>("domain_secrets", DomainSecrets);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AllowlistType>("type", Type);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaContainerNetworkPolicyAllowlistParamType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

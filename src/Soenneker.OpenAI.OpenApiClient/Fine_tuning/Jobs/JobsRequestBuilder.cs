@@ -21,6 +21,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
         /// <summary>Gets an item from the Soenneker.OpenAI.OpenApiClient.fine_tuning.jobs.item collection</summary>
         /// <param name="position">The ID of the fine-tuning job.</param>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.Item.WithFineTuningJobItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.Item.WithFineTuningJobItemRequestBuilder this[string position]
         {
             get
@@ -47,13 +48,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
         {
         }
         /// <summary>
-        /// List your organization&apos;s fine-tuning jobs
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).List your organization&apos;s fine-tuning jobs
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ListPaginatedFineTuningJobsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ListPaginatedFineTuningJobsResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder.JobsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,7 +76,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ListPaginatedFineTuningJobsResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ListPaginatedFineTuningJobsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a fine-tuning job which begins the process of creating a new model from a given dataset.Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).Creates a fine-tuning job which begins the process of creating a new model from a given dataset.Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.FineTuningJob"/></returns>
         /// <param name="body">The request body</param>
@@ -82,6 +84,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.FineTuningJob?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.CreateFineTuningJobRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -103,10 +106,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.FineTuningJob>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.FineTuningJob.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List your organization&apos;s fine-tuning jobs
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).List your organization&apos;s fine-tuning jobs
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder.JobsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -122,11 +126,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
             return requestInfo;
         }
         /// <summary>
-        /// Creates a fine-tuning job which begins the process of creating a new model from a given dataset.Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).Creates a fine-tuning job which begins the process of creating a new model from a given dataset.Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.CreateFineTuningJobRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -148,12 +153,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Jobs.JobsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List your organization&apos;s fine-tuning jobs
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).List your organization&apos;s fine-tuning jobs
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class JobsRequestBuilderGetQueryParameters 

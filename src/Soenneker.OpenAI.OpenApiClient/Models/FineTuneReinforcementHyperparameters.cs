@@ -122,7 +122,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "batch_size", n => { BatchSize = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneReinforcementHyperparametersBatchSize>(global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneReinforcementHyperparametersBatchSize.CreateFromDiscriminatorValue); } },
                 { "compute_multiplier", n => { ComputeMultiplier = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneReinforcementHyperparametersComputeMultiplier>(global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneReinforcementHyperparametersComputeMultiplier.CreateFromDiscriminatorValue); } },

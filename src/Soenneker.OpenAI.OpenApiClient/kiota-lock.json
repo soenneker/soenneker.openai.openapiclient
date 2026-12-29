@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "876BC62D928CAD57FEFC80231E4540D6E378A6148F14B31A5AA5B1513F791C161BB1443C33B75C2F1649F49F4A78AB1BC3D799FFFE5F848FB84F89C532403CBB",
+  "descriptionHash": "4BDF61B7B3DA4B521ACFE38265B770F6D1ED32BF60A2B10FC3B08A94A1378406E88C05455960030F3C5F3DDF6961FA130B3DDDF9FB89AC25B07C83CD740E8982",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.38.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "OpenAIOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.OpenAI.OpenApiClient",

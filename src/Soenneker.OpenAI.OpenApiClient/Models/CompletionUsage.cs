@@ -87,7 +87,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "completion_tokens", n => { CompletionTokens = n.GetIntValue(); } },
                 { "completion_tokens_details", n => { CompletionTokensDetails = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CompletionUsageCompletionTokensDetails>(global::Soenneker.OpenAI.OpenApiClient.Models.CompletionUsageCompletionTokensDetails.CreateFromDiscriminatorValue); } },

@@ -34,7 +34,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Completions
         {
         }
         /// <summary>
-        /// Creates a completion for the provided prompt and parameters.Returns a completion object, or a sequence of completion objects if the request is streamed.
+        /// All listed base models for this legacy endpoint shut down on September 28, 2026.[Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks,send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`.Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming.The legacy `suffix` parameter has no direct equivalent.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.CreateCompletionResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -47,6 +47,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Completions
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 503 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.CreateCompletionResponse?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.CreateCompletionRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -73,11 +74,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Completions
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.CreateCompletionResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.CreateCompletionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a completion for the provided prompt and parameters.Returns a completion object, or a sequence of completion objects if the request is streamed.
+        /// All listed base models for this legacy endpoint shut down on September 28, 2026.[Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks,send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`.Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming.The legacy `suffix` parameter has no direct equivalent.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.CreateCompletionRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -99,6 +101,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Completions
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Completions.CompletionsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Completions.CompletionsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Completions.CompletionsRequestBuilder(rawUrl, RequestAdapter);

@@ -88,7 +88,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "dpo", n => { Dpo = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneDpoMethod>(global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneDpoMethod.CreateFromDiscriminatorValue); } },
                 { "reinforcement", n => { Reinforcement = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneReinforcementMethod>(global::Soenneker.OpenAI.OpenApiClient.Models.FineTuneReinforcementMethod.CreateFromDiscriminatorValue); } },

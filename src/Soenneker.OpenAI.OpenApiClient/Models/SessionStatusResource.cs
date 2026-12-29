@@ -23,5 +23,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         Failed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "budget_reached")]
+        #pragma warning disable CS1591
+        BudgetReached,
+        #pragma warning restore CS1591
     }
 }

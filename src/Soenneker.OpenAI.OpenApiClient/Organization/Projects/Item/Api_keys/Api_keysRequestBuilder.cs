@@ -35,7 +35,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Api_keysRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys{?after*,limit*,owner_project_access*}", pathParameters)
+        public Api_keysRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys{?after*,limit*,owner_project_access*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Api_keysRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys{?after*,limit*,owner_project_access*}", rawUrl)
+        public Api_keysRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/projects/{projectId}/api_keys{?after*,limit*,owner_project_access*,status*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns a list of API keys in the project.
+        /// Returns a list of API keys in the project. Use `status` to list active,inactive, or all retained keys. Inactive keys include expired, disabled,and revoked keys. Omitting `status` preserves the existing results andordering, which can include expired keys.Status-filtered lists may take time to reflect changes, including revocations.Keep filters unchanged between pages; each page is a separate read. To checka known key&apos;s current retained metadata, use the retrieve endpoint with`include_disabled=true`. Keys whose owner or redacted value is no longerretained are omitted.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -78,7 +78,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyListResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of API keys in the project.
+        /// Returns a list of API keys in the project. Use `status` to list active,inactive, or all retained keys. Inactive keys include expired, disabled,and revoked keys. Omitting `status` preserves the existing results andordering, which can include expired keys.Status-filtered lists may take time to reflect changes, including revocations.Keep filters unchanged between pages; each page is a separate read. To checka known key&apos;s current retained metadata, use the retrieve endpoint with`include_disabled=true`. Keys whose owner or redacted value is no longerretained are omitted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,7 +106,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys
             return new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Api_keysRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of API keys in the project.
+        /// Returns a list of API keys in the project. Use `status` to list active,inactive, or all retained keys. Inactive keys include expired, disabled,and revoked keys. Omitting `status` preserves the existing results andordering, which can include expired keys.Status-filtered lists may take time to reflect changes, including revocations.Keep filters unchanged between pages; each page is a separate read. To checka known key&apos;s current retained metadata, use the retrieve endpoint with`include_disabled=true`. Keys whose owner or redacted value is no longerretained are omitted.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Api_keysRequestBuilderGetQueryParameters 
@@ -124,9 +124,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys
             /// <summary>A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` for all enabled project API keys. If omitted, the endpoint applies its existing membership-based visibility rules, which may exclude some enabled keys.</summary>
+            /// <summary>Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` to include retained keys whose owners have lost access. This filter is independent of the key&apos;s `status`. If omitted, the endpoint applies its existing membership-based visibility rules.</summary>
             [QueryParameter("owner_project_access")]
             public global::Soenneker.OpenAI.OpenApiClient.Models.ListProjectApiKeysOwnerProjectAccessParameter? OwnerProjectAccess { get; set; }
+            /// <summary>Filter by the credential&apos;s status, independently of its owner&apos;s project access. Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked keys, or `all` for both. If omitted, existing results and ordering are preserved, which can include expired keys.</summary>
+            [QueryParameter("status")]
+            public global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyStatusFilter? Status { get; set; }
         }
     }
 }

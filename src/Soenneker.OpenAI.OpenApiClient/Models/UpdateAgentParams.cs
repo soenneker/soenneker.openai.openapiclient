@@ -20,6 +20,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("compaction") is null) { _explicitNullValueCompaction = default!; _explicitNullProperties?.Remove("compaction"); }
             else if (parseNode.GetChildNode("compaction") is { } nullNodeCompaction && nullNodeCompaction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Compaction = null;
+            if (parseNode.GetChildNode("default_environment") is null) { _explicitNullValueDefaultEnvironment = default!; _explicitNullProperties?.Remove("default_environment"); }
+            else if (parseNode.GetChildNode("default_environment") is { } nullNodeDefaultEnvironment && nullNodeDefaultEnvironment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultEnvironment = null;
             if (parseNode.GetChildNode("experimental") is null) { _explicitNullValueExperimental = default!; _explicitNullProperties?.Remove("experimental"); }
             else if (parseNode.GetChildNode("experimental") is { } nullNodeExperimental && nullNodeExperimental.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Experimental = null;
             if (parseNode.GetChildNode("instructions") is null) { _explicitNullValueInstructions = default!; _explicitNullProperties?.Remove("instructions"); }
@@ -42,15 +44,25 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("tools") is { } nullNodeTools && nullNodeTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tools = null;
         }
 
-        /// <summary>Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object enables background compaction.</summary>
+        /// <summary>Context compaction settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction? Compaction { get => _explicitNullValueCompaction; set { _explicitNullValueCompaction = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compaction"); else _explicitNullProperties?.Remove("compaction"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction? _explicitNullValueCompaction = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction? Compaction { get => _explicitNullValueCompaction; set { _explicitNullValueCompaction = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compaction"); else _explicitNullProperties?.Remove("compaction"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction? _explicitNullValueCompaction = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction Compaction { get => _explicitNullValueCompaction; set { _explicitNullValueCompaction = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compaction"); else _explicitNullProperties?.Remove("compaction"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction _explicitNullValueCompaction = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction Compaction { get => _explicitNullValueCompaction; set { _explicitNullValueCompaction = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compaction"); else _explicitNullProperties?.Remove("compaction"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction _explicitNullValueCompaction = default!;
+#endif
+        /// <summary>Change the default environment for future sessions. Omit to keep it or pass null to remove it. With the same environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole field. Supplying `env` replaces even the variables hidden by GET. Changing the type replaces the whole environment.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam? DefaultEnvironment { get => _explicitNullValueDefaultEnvironment; set { _explicitNullValueDefaultEnvironment = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_environment"); else _explicitNullProperties?.Remove("default_environment"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam? _explicitNullValueDefaultEnvironment = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam DefaultEnvironment { get => _explicitNullValueDefaultEnvironment; set { _explicitNullValueDefaultEnvironment = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_environment"); else _explicitNullProperties?.Remove("default_environment"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam _explicitNullValueDefaultEnvironment = default!;
 #endif
         /// <summary>Experimental settings to merge by key. Omitted settings keep their current values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -115,12 +127,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>Configuration for model reasoning. Omit to keep the current settings; pass `null` to reset to the model&apos;s default effort.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning? Reasoning { get => _explicitNullValueReasoning; set { _explicitNullValueReasoning = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning"); else _explicitNullProperties?.Remove("reasoning"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning? _explicitNullValueReasoning = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning? Reasoning { get => _explicitNullValueReasoning; set { _explicitNullValueReasoning = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning"); else _explicitNullProperties?.Remove("reasoning"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning? _explicitNullValueReasoning = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning Reasoning { get => _explicitNullValueReasoning; set { _explicitNullValueReasoning = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning"); else _explicitNullProperties?.Remove("reasoning"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning _explicitNullValueReasoning = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning Reasoning { get => _explicitNullValueReasoning; set { _explicitNullValueReasoning = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning"); else _explicitNullProperties?.Remove("reasoning"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning _explicitNullValueReasoning = default!;
 #endif
         /// <summary>The service tier used for model requests.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.ServiceTierParam? ServiceTier { get => _explicitNullValueServiceTier; set { _explicitNullValueServiceTier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tier"); else _explicitNullProperties?.Remove("service_tier"); } }
@@ -128,12 +140,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>Configuration for text generated by the agent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText? Text { get => _explicitNullValueText; set { _explicitNullValueText = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText? _explicitNullValueText = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText? Text { get => _explicitNullValueText; set { _explicitNullValueText = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText? _explicitNullValueText = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText Text { get => _explicitNullValueText; set { _explicitNullValueText = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText _explicitNullValueText = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText Text { get => _explicitNullValueText; set { _explicitNullValueText = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText _explicitNullValueText = default!;
 #endif
         /// <summary>Replaces the tool list. Omit to leave it unchanged, or pass null to clear it. The replacement must fit within 3 MiB (3,145,728 bytes) of compact UTF-8 JSON.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -161,18 +173,19 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
-                { "compaction", n => { Compaction = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction>(global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction.CreateFromDiscriminatorValue); } },
+                { "compaction", n => { Compaction = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction.CreateFromDiscriminatorValue); } },
+                { "default_environment", n => { DefaultEnvironment = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam>(global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam.CreateFromDiscriminatorValue); } },
                 { "experimental", n => { Experimental = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalConfigOverridesParam>(global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalConfigOverridesParam.CreateFromDiscriminatorValue); } },
                 { "instructions", n => { Instructions = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentParamsMetadataProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentParamsMetadataProperty.CreateFromDiscriminatorValue); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "multi_agent", n => { MultiAgent = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamMultiAgent>(global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamMultiAgent.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "reasoning", n => { Reasoning = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning>(global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning.CreateFromDiscriminatorValue); } },
+                { "reasoning", n => { Reasoning = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning.CreateFromDiscriminatorValue); } },
                 { "service_tier", n => { ServiceTier = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ServiceTierParam>(); } },
-                { "text", n => { Text = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText>(global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText.CreateFromDiscriminatorValue); } },
+                { "text", n => { Text = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText.CreateFromDiscriminatorValue); } },
                 { "tools", n => { Tools = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.PersistedAgentToolConfigParam>(global::Soenneker.OpenAI.OpenApiClient.Models.PersistedAgentToolConfigParam.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -183,16 +196,17 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamCompaction>("compaction", Compaction);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamCompaction>("compaction", Compaction);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParam>("default_environment", DefaultEnvironment);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalConfigOverridesParam>("experimental", Experimental);
             writer.WriteStringValue("instructions", Instructions);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentParamsMetadataProperty>("metadata", Metadata);
             writer.WriteStringValue("model", Model);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamMultiAgent>("multi_agent", MultiAgent);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamReasoning>("reasoning", Reasoning);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamReasoning>("reasoning", Reasoning);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ServiceTierParam>("service_tier", ServiceTier);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionAgentConfigParamText>("text", Text);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaSessionAgentParamText>("text", Text);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.PersistedAgentToolConfigParam>("tools", Tools);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

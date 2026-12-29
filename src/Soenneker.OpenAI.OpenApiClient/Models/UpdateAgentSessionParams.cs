@@ -18,14 +18,34 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("access_programs") is null) { _explicitNullValueAccessPrograms = default!; _explicitNullProperties?.Remove("access_programs"); }
+            else if (parseNode.GetChildNode("access_programs") is { } nullNodeAccessPrograms && nullNodeAccessPrograms.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccessPrograms = null;
             if (parseNode.GetChildNode("agent") is null) { _explicitNullValueAgent = default!; _explicitNullProperties?.Remove("agent"); }
             else if (parseNode.GetChildNode("agent") is { } nullNodeAgent && nullNodeAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agent = null;
+            if (parseNode.GetChildNode("expires_after") is null) { _explicitNullValueExpiresAfter = default!; _explicitNullProperties?.Remove("expires_after"); }
+            else if (parseNode.GetChildNode("expires_after") is { } nullNodeExpiresAfter && nullNodeExpiresAfter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpiresAfter = null;
             if (parseNode.GetChildNode("metadata") is null) { _explicitNullValueMetadata = default!; _explicitNullProperties?.Remove("metadata"); }
             else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
+            if (parseNode.GetChildNode("prompt_cache_options") is null) { _explicitNullValuePromptCacheOptions = default!; _explicitNullProperties?.Remove("prompt_cache_options"); }
+            else if (parseNode.GetChildNode("prompt_cache_options") is { } nullNodePromptCacheOptions && nullNodePromptCacheOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PromptCacheOptions = null;
             if (parseNode.GetChildNode("review") is null) { _explicitNullValueReview = default!; _explicitNullProperties?.Remove("review"); }
             else if (parseNode.GetChildNode("review") is { } nullNodeReview && nullNodeReview.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Review = null;
+            if (parseNode.GetChildNode("spend_control") is null) { _explicitNullValueSpendControl = default!; _explicitNullProperties?.Remove("spend_control"); }
+            else if (parseNode.GetChildNode("spend_control") is { } nullNodeSpendControl && nullNodeSpendControl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendControl = null;
+            if (parseNode.GetChildNode("vault_ids") is null) { _explicitNullValueVaultIds = default!; _explicitNullProperties?.Remove("vault_ids"); }
+            else if (parseNode.GetChildNode("vault_ids") is { } nullNodeVaultIds && nullNodeVaultIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VaultIds = null;
         }
 
+        /// <summary>Cyber program for subsequent turns. Send null to restore the model default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms? AccessPrograms { get => _explicitNullValueAccessPrograms; set { _explicitNullValueAccessPrograms = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_programs"); else _explicitNullProperties?.Remove("access_programs"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms? _explicitNullValueAccessPrograms = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms AccessPrograms { get => _explicitNullValueAccessPrograms; set { _explicitNullValueAccessPrograms = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_programs"); else _explicitNullProperties?.Remove("access_programs"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms _explicitNullValueAccessPrograms = default!;
+#endif
         /// <summary>Agent settings to update on this session. Omitted fields stay unchanged.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -35,6 +55,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateSessionAgentParam Agent { get => _explicitNullValueAgent; set { _explicitNullValueAgent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent"); else _explicitNullProperties?.Remove("agent"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateSessionAgentParam _explicitNullValueAgent = default!;
+#endif
+        /// <summary>Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter? ExpiresAfter { get => _explicitNullValueExpiresAfter; set { _explicitNullValueExpiresAfter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_after"); else _explicitNullProperties?.Remove("expires_after"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter? _explicitNullValueExpiresAfter = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter ExpiresAfter { get => _explicitNullValueExpiresAfter; set { _explicitNullValueExpiresAfter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_after"); else _explicitNullProperties?.Remove("expires_after"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter _explicitNullValueExpiresAfter = default!;
 #endif
         /// <summary>Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -46,9 +76,39 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsMetadataProperty Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsMetadataProperty _explicitNullValueMetadata = default!;
 #endif
+        /// <summary>Default prompt cache lifetime for future turns. Send null to clear the session default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions? PromptCacheOptions { get => _explicitNullValuePromptCacheOptions; set { _explicitNullValuePromptCacheOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt_cache_options"); else _explicitNullProperties?.Remove("prompt_cache_options"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions? _explicitNullValuePromptCacheOptions = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions PromptCacheOptions { get => _explicitNullValuePromptCacheOptions; set { _explicitNullValuePromptCacheOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt_cache_options"); else _explicitNullProperties?.Remove("prompt_cache_options"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions _explicitNullValuePromptCacheOptions = default!;
+#endif
         /// <summary>Default action review for new root turns. Existing turns and their subagents keep their review mode.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.SessionReviewParam? Review { get => _explicitNullValueReview; set { _explicitNullValueReview = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("review"); else _explicitNullProperties?.Remove("review"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.SessionReviewParam? _explicitNullValueReview = default!;
+        /// <summary>Omit to retain the limit; null or a null limit removes it without resetting spend.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl? SpendControl { get => _explicitNullValueSpendControl; set { _explicitNullValueSpendControl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spend_control"); else _explicitNullProperties?.Remove("spend_control"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl? _explicitNullValueSpendControl = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl SpendControl { get => _explicitNullValueSpendControl; set { _explicitNullValueSpendControl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spend_control"); else _explicitNullProperties?.Remove("spend_control"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl _explicitNullValueSpendControl = default!;
+#endif
+        /// <summary>Replaces the session&apos;s referenced vaults. Omit to retain them; null or [] clears them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? VaultIds { get => _explicitNullValueVaultIds; set { _explicitNullValueVaultIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vault_ids"); else _explicitNullProperties?.Remove("vault_ids"); } }
+        private List<string>? _explicitNullValueVaultIds = default!;
+#nullable restore
+#else
+        public List<string> VaultIds { get => _explicitNullValueVaultIds; set { _explicitNullValueVaultIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vault_ids"); else _explicitNullProperties?.Remove("vault_ids"); } }
+        private List<string> _explicitNullValueVaultIds = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -65,11 +125,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "access_programs", n => { AccessPrograms = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms>(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms.CreateFromDiscriminatorValue); } },
                 { "agent", n => { Agent = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateSessionAgentParam>(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateSessionAgentParam.CreateFromDiscriminatorValue); } },
+                { "expires_after", n => { ExpiresAfter = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter.CreateFromDiscriminatorValue); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsMetadataProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsMetadataProperty.CreateFromDiscriminatorValue); } },
+                { "prompt_cache_options", n => { PromptCacheOptions = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions>(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions.CreateFromDiscriminatorValue); } },
                 { "review", n => { Review = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionReviewParam>(); } },
+                { "spend_control", n => { SpendControl = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl>(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl.CreateFromDiscriminatorValue); } },
+                { "vault_ids", n => { VaultIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -79,9 +144,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsAccessPrograms>("access_programs", AccessPrograms);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateSessionAgentParam>("agent", Agent);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateAgentSessionParamsExpiresAfter>("expires_after", ExpiresAfter);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsMetadataProperty>("metadata", Metadata);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionReviewParam>("review", Review);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsPromptCacheOptions>("prompt_cache_options", PromptCacheOptions);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.SessionReviewParam>("review", Review);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UpdateAgentSessionParamsSpendControl>("spend_control", SpendControl);
+            writer.WriteCollectionOfPrimitiveValues<string>("vault_ids", VaultIds);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

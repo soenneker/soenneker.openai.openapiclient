@@ -20,6 +20,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("deleted_at") is null) { _explicitNullValueDeletedAt = default!; _explicitNullProperties?.Remove("deleted_at"); }
+            else if (parseNode.GetChildNode("deleted_at") is { } nullNodeDeletedAt && nullNodeDeletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletedAt = null;
             if (parseNode.GetChildNode("expires_at") is null) { _explicitNullValueExpiresAt = default!; _explicitNullProperties?.Remove("expires_at"); }
             else if (parseNode.GetChildNode("expires_at") is { } nullNodeExpiresAt && nullNodeExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpiresAt = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -36,6 +38,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("owner_project_access") is { } nullNodeOwnerProjectAccess && nullNodeOwnerProjectAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnerProjectAccess = null;
             if (parseNode.GetChildNode("redacted_value") is null) { _explicitNullValueRedactedValue = default!; _explicitNullProperties?.Remove("redacted_value"); }
             else if (parseNode.GetChildNode("redacted_value") is { } nullNodeRedactedValue && nullNodeRedactedValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RedactedValue = null;
+            if (parseNode.GetChildNode("spend_limit") is null) { _explicitNullValueSpendLimit = default!; _explicitNullProperties?.Remove("spend_limit"); }
+            else if (parseNode.GetChildNode("spend_limit") is { } nullNodeSpendLimit && nullNodeSpendLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendLimit = null;
+            if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
+            else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -43,6 +49,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The Unix timestamp (in seconds) of when the API key was created</summary>
         public long? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private long? _explicitNullValueCreatedAt = default!;
+        /// <summary>The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.</summary>
+        public long? DeletedAt { get => _explicitNullValueDeletedAt; set { _explicitNullValueDeletedAt = value; AdditionalData?.Remove("deleted_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deleted_at"); else _explicitNullProperties?.Remove("deleted_at"); } }
+        private long? _explicitNullValueDeletedAt = default!;
         /// <summary>The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.</summary>
         public long? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_at"); else _explicitNullProperties?.Remove("expires_at"); } }
         private long? _explicitNullValueExpiresAt = default!;
@@ -95,6 +104,19 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string RedactedValue { get => _explicitNullValueRedactedValue; set { _explicitNullValueRedactedValue = value; AdditionalData?.Remove("redacted_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redacted_value"); else _explicitNullProperties?.Remove("redacted_value"); } }
         private string _explicitNullValueRedactedValue = default!;
 #endif
+        /// <summary>The hard spend limit for this API key, or null if no limit is configured.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit? SpendLimit { get => _explicitNullValueSpendLimit; set { _explicitNullValueSpendLimit = value; AdditionalData?.Remove("spend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spend_limit"); else _explicitNullProperties?.Remove("spend_limit"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit? _explicitNullValueSpendLimit = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit SpendLimit { get => _explicitNullValueSpendLimit; set { _explicitNullValueSpendLimit = value; AdditionalData?.Remove("spend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spend_limit"); else _explicitNullProperties?.Remove("spend_limit"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit _explicitNullValueSpendLimit = default!;
+#endif
+        /// <summary>The status property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyStatus? _explicitNullValueStatus = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKey"/> and sets the default values.
         /// </summary>
@@ -118,9 +140,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
+                { "deleted_at", n => { DeletedAt = n.GetLongValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_used_at", n => { LastUsedAt = n.GetLongValue(); } },
@@ -129,6 +152,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyOwner>(global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyOwner.CreateFromDiscriminatorValue); } },
                 { "owner_project_access", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyOwnerProjectAccess>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOwnerProjectAccess = default; _explicitNullProperties?.Remove("owner_project_access"); AdditionalData["owner_project_access"] = unknown; } else { OwnerProjectAccess = parsed; AdditionalData.Remove("owner_project_access"); } } },
                 { "redacted_value", n => { RedactedValue = n.GetStringValue(); } },
+                { "spend_limit", n => { SpendLimit = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit>(global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit.CreateFromDiscriminatorValue); } },
+                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
         /// <summary>
@@ -139,6 +164,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("created_at", CreatedAt);
+            writer.WriteLongValue("deleted_at", DeletedAt);
             writer.WriteLongValue("expires_at", ExpiresAt);
             writer.WriteStringValue("id", Id);
             writer.WriteLongValue("last_used_at", LastUsedAt);
@@ -147,6 +173,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyOwner>("owner", Owner);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyOwnerProjectAccess>("owner_project_access", OwnerProjectAccess);
             writer.WriteStringValue("redacted_value", RedactedValue);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ServiceAccountApiKeyBodySpendLimit>("spend_limit", SpendLimit);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ProjectApiKeyStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resendphase on all assistant messages — dropping it can degrade performance. Not used for user messages.</summary>
+    /// <summary>Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).When sending follow-up requests, preserve the phase of every assistant message that includes it.Dropping the phase can degrade performance. User messages do not use this field.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum MessagePhase
     {

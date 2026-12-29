@@ -12,6 +12,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         ComputerUseApprovalRequest,
         #pragma warning restore CS1591
+        [EnumMember(Value = "mcp_approval_request")]
+        #pragma warning disable CS1591
+        McpApprovalRequest,
+        #pragma warning restore CS1591
         [EnumMember(Value = "function_call")]
         #pragma warning disable CS1591
         FunctionCall,

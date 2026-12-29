@@ -75,7 +75,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "batch_1_day_max_input_tokens", n => { Batch1DayMaxInputTokens = n.GetIntValue(); } },
                 { "max_audio_megabytes_per_1_minute", n => { MaxAudioMegabytesPer1Minute = n.GetIntValue(); } },

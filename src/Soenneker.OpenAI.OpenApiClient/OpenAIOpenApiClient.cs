@@ -83,6 +83,7 @@ namespace Soenneker.OpenAI.OpenApiClient
             get => new global::Soenneker.OpenAI.OpenApiClient.Chatkit.ChatkitRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The completions property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Completions.CompletionsRequestBuilder Completions
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Completions.CompletionsRequestBuilder(PathParameters, RequestAdapter);
@@ -113,6 +114,7 @@ namespace Soenneker.OpenAI.OpenApiClient
             get => new global::Soenneker.OpenAI.OpenApiClient.Embeddings.EmbeddingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The evals property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder Evals
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder(PathParameters, RequestAdapter);
@@ -183,6 +185,7 @@ namespace Soenneker.OpenAI.OpenApiClient
             get => new global::Soenneker.OpenAI.OpenApiClient.Skills.SkillsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The threads property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Threads.ThreadsRequestBuilder Threads
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Threads.ThreadsRequestBuilder(PathParameters, RequestAdapter);

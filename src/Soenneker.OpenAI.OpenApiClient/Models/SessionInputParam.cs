@@ -53,8 +53,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             return mappingValue switch
             {
                 "agent.session.input.cancel" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputCancelVariant(),
+                "agent.session.input.clear_outcome" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputClearOutcomeVariant(),
                 "agent.session.input.computer_use_approval_request_result" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputComputerUseApprovalRequestResultVariant(),
+                "agent.session.input.mcp_approval_request_result" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputMcpApprovalRequestResultVariant(),
                 "agent.session.input.message" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputMessageVariant(),
+                "agent.session.input.set_outcome" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputSetOutcomeVariant(),
                 "agent.session.input.tool_result" => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParamAgentSessionInputToolResultVariant(),
                 _ => new global::Soenneker.OpenAI.OpenApiClient.Models.SessionInputParam(),
             };

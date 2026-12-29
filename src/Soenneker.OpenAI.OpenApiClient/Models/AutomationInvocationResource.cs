@@ -90,15 +90,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private string _explicitNullValueSessionId = default!;
 #endif
         /// <summary>Why an occurrence was skipped, or null when it was not skipped.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason? SkipReason { get => _explicitNullValueSkipReason; set { _explicitNullValueSkipReason = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_reason"); else _explicitNullProperties?.Remove("skip_reason"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason? _explicitNullValueSkipReason = default!;
-#nullable restore
-#else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason SkipReason { get => _explicitNullValueSkipReason; set { _explicitNullValueSkipReason = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_reason"); else _explicitNullProperties?.Remove("skip_reason"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason _explicitNullValueSkipReason = default!;
-#endif
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReasonAnyOf1? SkipReason { get => _explicitNullValueSkipReason; set { _explicitNullValueSkipReason = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_reason"); else _explicitNullProperties?.Remove("skip_reason"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReasonAnyOf1? _explicitNullValueSkipReason = default!;
         /// <summary>Whether the invocation was manual or scheduled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -128,7 +121,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "automation_id", n => { AutomationId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
@@ -137,7 +130,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "object", n => { Object = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentAutomationInvocationObject>(); } },
                 { "scheduled_at", n => { ScheduledAt = n.GetLongValue(); } },
                 { "session_id", n => { SessionId = n.GetStringValue(); } },
-                { "skip_reason", n => { SkipReason = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason>(global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason.CreateFromDiscriminatorValue); } },
+                { "skip_reason", n => { SkipReason = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReasonAnyOf1>(); } },
                 { "source", n => { Source = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationSourceResource>(global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationSourceResource.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationStatusResource>(); } },
             };
@@ -156,7 +149,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentAutomationInvocationObject>("object", Object);
             writer.WriteLongValue("scheduled_at", ScheduledAt);
             writer.WriteStringValue("session_id", SessionId);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReason>("skip_reason", SkipReason);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationResourceSkipReasonAnyOf1>("skip_reason", SkipReason);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationSourceResource>("source", Source);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.AutomationInvocationStatusResource>("status", Status);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

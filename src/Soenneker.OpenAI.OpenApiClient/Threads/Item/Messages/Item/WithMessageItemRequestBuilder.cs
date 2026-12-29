@@ -34,12 +34,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
         {
         }
         /// <summary>
-        /// Deletes a message.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Deletes a message.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.DeleteMessageResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.DeleteMessageResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -59,12 +60,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.DeleteMessageResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.DeleteMessageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve a message.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Retrieve a message.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -84,13 +86,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Modifies a message.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Modifies a message.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.ModifyMessageRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -111,10 +114,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.MessageObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a message.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Deletes a message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -130,10 +134,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
             return requestInfo;
         }
         /// <summary>
-        /// Retrieve a message.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Retrieve a message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -149,11 +154,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
             return requestInfo;
         }
         /// <summary>
-        /// Modifies a message.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Modifies a message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.ModifyMessageRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -175,6 +181,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item.WithMessageItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item.WithMessageItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Threads.Item.Messages.Item.WithMessageItemRequestBuilder(rawUrl, RequestAdapter);

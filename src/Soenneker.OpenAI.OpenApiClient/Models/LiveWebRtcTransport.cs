@@ -24,7 +24,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
-        /// <summary>Session Description Protocol message for the WebRTC connection.</summary>
+        /// <summary>SDP offer in the request or SDP answer in the response. The offer must include audio. For video input, include a video media section with H.264 enabled in the initial offer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Sdp { get => _explicitNullValueSdp; set { _explicitNullValueSdp = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sdp"); else _explicitNullProperties?.Remove("sdp"); } }

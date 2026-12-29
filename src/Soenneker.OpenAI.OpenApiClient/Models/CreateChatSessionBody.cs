@@ -105,7 +105,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "chatkit_configuration", n => { ChatkitConfiguration = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ChatkitConfigurationParam>(global::Soenneker.OpenAI.OpenApiClient.Models.ChatkitConfigurationParam.CreateFromDiscriminatorValue); } },
                 { "expires_after", n => { ExpiresAfter = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExpiresAfterParam>(global::Soenneker.OpenAI.OpenApiClient.Models.ExpiresAfterParam.CreateFromDiscriminatorValue); } },

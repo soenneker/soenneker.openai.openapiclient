@@ -29,10 +29,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("url") is { } nullNodeUrl && nullNodeUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Url = null;
         }
 
-        /// <summary>The index of the last character of the URL citation in the message.</summary>
+        /// <summary>The position immediately after the citation in this part&apos;s `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.</summary>
         public int? EndIndex { get => _explicitNullValueEndIndex; set { _explicitNullValueEndIndex = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("end_index"); else _explicitNullProperties?.Remove("end_index"); } }
         private int? _explicitNullValueEndIndex = default!;
-        /// <summary>The index of the first character of the URL citation in the message.</summary>
+        /// <summary>Where the citation starts in this part&apos;s `text`. Count Unicode code points from zero.</summary>
         public int? StartIndex { get => _explicitNullValueStartIndex; set { _explicitNullValueStartIndex = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_index"); else _explicitNullProperties?.Remove("start_index"); } }
         private int? _explicitNullValueStartIndex = default!;
         /// <summary>The title of the web resource.</summary>

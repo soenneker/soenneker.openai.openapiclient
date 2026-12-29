@@ -22,6 +22,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("external_web_access") is { } nullNodeExternalWebAccess && nullNodeExternalWebAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalWebAccess = null;
             if (parseNode.GetChildNode("filters") is null) { _explicitNullValueFilters = default!; _explicitNullProperties?.Remove("filters"); }
             else if (parseNode.GetChildNode("filters") is { } nullNodeFilters && nullNodeFilters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filters = null;
+            if (parseNode.GetChildNode("image_settings") is null) { _explicitNullValueImageSettings = default!; _explicitNullProperties?.Remove("image_settings"); }
+            else if (parseNode.GetChildNode("image_settings") is { } nullNodeImageSettings && nullNodeImageSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ImageSettings = null;
+            if (parseNode.GetChildNode("search_content_types") is null) { _explicitNullValueSearchContentTypes = default!; _explicitNullProperties?.Remove("search_content_types"); }
+            else if (parseNode.GetChildNode("search_content_types") is { } nullNodeSearchContentTypes && nullNodeSearchContentTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchContentTypes = null;
             if (parseNode.GetChildNode("search_context_size") is null) { _explicitNullValueSearchContextSize = default!; _explicitNullProperties?.Remove("search_context_size"); }
             else if (parseNode.GetChildNode("search_context_size") is { } nullNodeSearchContextSize && nullNodeSearchContextSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchContextSize = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
@@ -44,6 +48,26 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolFilters Filters { get => _explicitNullValueFilters; set { _explicitNullValueFilters = value; AdditionalData?.Remove("filters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filters"); else _explicitNullProperties?.Remove("filters"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolFilters _explicitNullValueFilters = default!;
+#endif
+        /// <summary>Image settings applied to web search.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam? ImageSettings { get => _explicitNullValueImageSettings; set { _explicitNullValueImageSettings = value; AdditionalData?.Remove("image_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_settings"); else _explicitNullProperties?.Remove("image_settings"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam? _explicitNullValueImageSettings = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam ImageSettings { get => _explicitNullValueImageSettings; set { _explicitNullValueImageSettings = value; AdditionalData?.Remove("image_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_settings"); else _explicitNullProperties?.Remove("image_settings"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam _explicitNullValueImageSettings = default!;
+#endif
+        /// <summary>The content types to include in web search results.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.SearchContentType?>? SearchContentTypes { get => _explicitNullValueSearchContentTypes; set { _explicitNullValueSearchContentTypes = value; AdditionalData?.Remove("search_content_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_content_types"); else _explicitNullProperties?.Remove("search_content_types"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.SearchContentType?>? _explicitNullValueSearchContentTypes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.SearchContentType?> SearchContentTypes { get => _explicitNullValueSearchContentTypes; set { _explicitNullValueSearchContentTypes = value; AdditionalData?.Remove("search_content_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_content_types"); else _explicitNullProperties?.Remove("search_content_types"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.SearchContentType?> _explicitNullValueSearchContentTypes = default!;
 #endif
         /// <summary>High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolSearchContextSize? SearchContextSize { get => _explicitNullValueSearchContextSize; set { _explicitNullValueSearchContextSize = value; AdditionalData?.Remove("search_context_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_context_size"); else _explicitNullProperties?.Remove("search_context_size"); } }
@@ -85,10 +109,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "external_web_access", n => { ExternalWebAccess = n.GetBoolValue(); } },
                 { "filters", n => { Filters = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolFilters>(global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolFilters.CreateFromDiscriminatorValue); } },
+                { "image_settings", n => { ImageSettings = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam>(global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam.CreateFromDiscriminatorValue); } },
+                { "search_content_types", n => { SearchContentTypes = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.SearchContentType>()?.AsList(); } },
                 { "search_context_size", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolSearchContextSize>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSearchContextSize = default; _explicitNullProperties?.Remove("search_context_size"); AdditionalData["search_context_size"] = unknown; } else { SearchContextSize = parsed; AdditionalData.Remove("search_context_size"); } } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
                 { "user_location", n => { UserLocation = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchApproximateLocation>(global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchApproximateLocation.CreateFromDiscriminatorValue); } },
@@ -103,6 +129,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("external_web_access", ExternalWebAccess);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolFilters>("filters", Filters);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchImageSettingsParam>("image_settings", ImageSettings);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.SearchContentType>("search_content_types", SearchContentTypes);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolSearchContextSize>("search_context_size", SearchContextSize);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchToolType>("type", Type);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebSearchApproximateLocation>("user_location", UserLocation);

@@ -28,6 +28,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("instructions") is { } nullNodeInstructions && nullNodeInstructions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Instructions = null;
             if (parseNode.GetChildNode("model") is null) { _explicitNullValueModel = default!; _explicitNullProperties?.Remove("model"); }
             else if (parseNode.GetChildNode("model") is { } nullNodeModel && nullNodeModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Model = null;
+            if (parseNode.GetChildNode("safety_identifier") is null) { _explicitNullValueSafetyIdentifier = default!; _explicitNullProperties?.Remove("safety_identifier"); }
+            else if (parseNode.GetChildNode("safety_identifier") is { } nullNodeSafetyIdentifier && nullNodeSafetyIdentifier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SafetyIdentifier = null;
+            if (parseNode.GetChildNode("speech_eagerness") is null) { _explicitNullValueSpeechEagerness = default!; _explicitNullProperties?.Remove("speech_eagerness"); }
+            else if (parseNode.GetChildNode("speech_eagerness") is { } nullNodeSpeechEagerness && nullNodeSpeechEagerness.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpeechEagerness = null;
             if (parseNode.GetChildNode("store") is null) { _explicitNullValueStore = default!; _explicitNullProperties?.Remove("store"); }
             else if (parseNode.GetChildNode("store") is { } nullNodeStore && nullNodeStore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Store = null;
             if (parseNode.GetChildNode("triggers") is null) { _explicitNullValueTriggers = default!; _explicitNullProperties?.Remove("triggers"); }
@@ -86,6 +90,19 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.ModelIdsLive Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.ModelIdsLive _explicitNullValueModel = default!;
 #endif
+        /// <summary>A stable identifier for your end user, used for safety monitoring and abuse detection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SafetyIdentifier { get => _explicitNullValueSafetyIdentifier; set { _explicitNullValueSafetyIdentifier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safety_identifier"); else _explicitNullProperties?.Remove("safety_identifier"); } }
+        private string? _explicitNullValueSafetyIdentifier = default!;
+#nullable restore
+#else
+        public string SafetyIdentifier { get => _explicitNullValueSafetyIdentifier; set { _explicitNullValueSafetyIdentifier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("safety_identifier"); else _explicitNullProperties?.Remove("safety_identifier"); } }
+        private string _explicitNullValueSafetyIdentifier = default!;
+#endif
+        /// <summary>How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses to think. Immutable after startup.</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.LiveSpeechEagerness? SpeechEagerness { get => _explicitNullValueSpeechEagerness; set { _explicitNullValueSpeechEagerness = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speech_eagerness"); else _explicitNullProperties?.Remove("speech_eagerness"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.LiveSpeechEagerness? _explicitNullValueSpeechEagerness = default!;
         /// <summary>Whether to store the session for later forking and recording download. Defaults to false for new sessions.</summary>
         public bool? Store { get => _explicitNullValueStore; set { _explicitNullValueStore = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("store"); else _explicitNullProperties?.Remove("store"); } }
         private bool? _explicitNullValueStore = default!;
@@ -118,13 +135,15 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "audio", n => { Audio = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveMediaSessionAudioParam>(global::Soenneker.OpenAI.OpenApiClient.Models.LiveMediaSessionAudioParam.CreateFromDiscriminatorValue); } },
                 { "delegation", n => { Delegation = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.DelegationAnyOf1>(global::Soenneker.OpenAI.OpenApiClient.Models.DelegationAnyOf1.CreateFromDiscriminatorValue); } },
                 { "input", n => { Input = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.LiveInitialItem>(global::Soenneker.OpenAI.OpenApiClient.Models.LiveInitialItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "instructions", n => { Instructions = n.GetStringValue(); } },
                 { "model", n => { Model = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ModelIdsLive>(global::Soenneker.OpenAI.OpenApiClient.Models.ModelIdsLive.CreateFromDiscriminatorValue); } },
+                { "safety_identifier", n => { SafetyIdentifier = n.GetStringValue(); } },
+                { "speech_eagerness", n => { SpeechEagerness = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveSpeechEagerness>(); } },
                 { "store", n => { Store = n.GetBoolValue(); } },
                 { "triggers", n => { Triggers = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParam>(global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParam.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveType>(); } },
@@ -142,6 +161,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.LiveInitialItem>("input", Input);
             writer.WriteStringValue("instructions", Instructions);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ModelIdsLive>("model", Model);
+            writer.WriteStringValue("safety_identifier", SafetyIdentifier);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveSpeechEagerness>("speech_eagerness", SpeechEagerness);
             writer.WriteBoolValue("store", Store);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.LiveDecisionTriggerInputParam>("triggers", Triggers);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

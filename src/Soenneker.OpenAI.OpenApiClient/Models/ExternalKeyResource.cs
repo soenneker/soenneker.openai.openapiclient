@@ -29,8 +29,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("key_name") is null) { _explicitNullValueKeyName = default!; _explicitNullProperties?.Remove("key_name"); }
             else if (parseNode.GetChildNode("key_name") is { } nullNodeKeyName && nullNodeKeyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyName = null;
+            if (parseNode.GetChildNode("key_ocid") is null) { _explicitNullValueKeyOcid = default!; _explicitNullProperties?.Remove("key_ocid"); }
+            else if (parseNode.GetChildNode("key_ocid") is { } nullNodeKeyOcid && nullNodeKeyOcid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyOcid = null;
             if (parseNode.GetChildNode("key_version") is null) { _explicitNullValueKeyVersion = default!; _explicitNullProperties?.Remove("key_version"); }
             else if (parseNode.GetChildNode("key_version") is { } nullNodeKeyVersion && nullNodeKeyVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyVersion = null;
+            if (parseNode.GetChildNode("key_version_ocid") is null) { _explicitNullValueKeyVersionOcid = default!; _explicitNullProperties?.Remove("key_version_ocid"); }
+            else if (parseNode.GetChildNode("key_version_ocid") is { } nullNodeKeyVersionOcid && nullNodeKeyVersionOcid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyVersionOcid = null;
             if (parseNode.GetChildNode("kms_arn") is null) { _explicitNullValueKmsArn = default!; _explicitNullProperties?.Remove("kms_arn"); }
             else if (parseNode.GetChildNode("kms_arn") is { } nullNodeKmsArn && nullNodeKmsArn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KmsArn = null;
             if (parseNode.GetChildNode("kms_key_location") is null) { _explicitNullValueKmsKeyLocation = default!; _explicitNullProperties?.Remove("kms_key_location"); }
@@ -49,12 +53,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("object") is { } nullNodeObject && nullNodeObject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Object = null;
             if (parseNode.GetChildNode("purpose") is null) { _explicitNullValuePurpose = default!; _explicitNullProperties?.Remove("purpose"); }
             else if (parseNode.GetChildNode("purpose") is { } nullNodePurpose && nullNodePurpose.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Purpose = null;
+            if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
+            else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
             if (parseNode.GetChildNode("role_arn") is null) { _explicitNullValueRoleArn = default!; _explicitNullProperties?.Remove("role_arn"); }
             else if (parseNode.GetChildNode("role_arn") is { } nullNodeRoleArn && nullNodeRoleArn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RoleArn = null;
             if (parseNode.GetChildNode("tenant_id") is null) { _explicitNullValueTenantId = default!; _explicitNullProperties?.Remove("tenant_id"); }
             else if (parseNode.GetChildNode("tenant_id") is { } nullNodeTenantId && nullNodeTenantId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TenantId = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
+            if (parseNode.GetChildNode("vault_ocid") is null) { _explicitNullValueVaultOcid = default!; _explicitNullProperties?.Remove("vault_ocid"); }
+            else if (parseNode.GetChildNode("vault_ocid") is { } nullNodeVaultOcid && nullNodeVaultOcid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VaultOcid = null;
             if (parseNode.GetChildNode("vault_uri") is null) { _explicitNullValueVaultUri = default!; _explicitNullProperties?.Remove("vault_uri"); }
             else if (parseNode.GetChildNode("vault_uri") is { } nullNodeVaultUri && nullNodeVaultUri.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VaultUri = null;
             if (parseNode.GetChildNode("workload_identity_pool_id") is null) { _explicitNullValueWorkloadIdentityPoolId = default!; _explicitNullProperties?.Remove("workload_identity_pool_id"); }
@@ -122,6 +130,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string KeyName { get => _explicitNullValueKeyName; set { _explicitNullValueKeyName = value; AdditionalData?.Remove("key_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_name"); else _explicitNullProperties?.Remove("key_name"); } }
         private string _explicitNullValueKeyName = default!;
 #endif
+        /// <summary>The key_ocid property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? KeyOcid { get => _explicitNullValueKeyOcid; set { _explicitNullValueKeyOcid = value; AdditionalData?.Remove("key_ocid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_ocid"); else _explicitNullProperties?.Remove("key_ocid"); } }
+        private string? _explicitNullValueKeyOcid = default!;
+#nullable restore
+#else
+        public string KeyOcid { get => _explicitNullValueKeyOcid; set { _explicitNullValueKeyOcid = value; AdditionalData?.Remove("key_ocid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_ocid"); else _explicitNullProperties?.Remove("key_ocid"); } }
+        private string _explicitNullValueKeyOcid = default!;
+#endif
         /// <summary>The key_version property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,6 +149,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public string KeyVersion { get => _explicitNullValueKeyVersion; set { _explicitNullValueKeyVersion = value; AdditionalData?.Remove("key_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_version"); else _explicitNullProperties?.Remove("key_version"); } }
         private string _explicitNullValueKeyVersion = default!;
+#endif
+        /// <summary>The key_version_ocid property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? KeyVersionOcid { get => _explicitNullValueKeyVersionOcid; set { _explicitNullValueKeyVersionOcid = value; AdditionalData?.Remove("key_version_ocid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_version_ocid"); else _explicitNullProperties?.Remove("key_version_ocid"); } }
+        private string? _explicitNullValueKeyVersionOcid = default!;
+#nullable restore
+#else
+        public string KeyVersionOcid { get => _explicitNullValueKeyVersionOcid; set { _explicitNullValueKeyVersionOcid = value; AdditionalData?.Remove("key_version_ocid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_version_ocid"); else _explicitNullProperties?.Remove("key_version_ocid"); } }
+        private string _explicitNullValueKeyVersionOcid = default!;
 #endif
         /// <summary>The kms_arn property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -215,6 +243,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The purpose property</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.ExternalKeyPurpose? Purpose { get => _explicitNullValuePurpose; set { _explicitNullValuePurpose = value; AdditionalData?.Remove("purpose"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("purpose"); else _explicitNullProperties?.Remove("purpose"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.ExternalKeyPurpose? _explicitNullValuePurpose = default!;
+        /// <summary>The region property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
+        private string? _explicitNullValueRegion = default!;
+#nullable restore
+#else
+        public string Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
+        private string _explicitNullValueRegion = default!;
+#endif
         /// <summary>The role_arn property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -244,6 +282,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private string _explicitNullValueType = default!;
+#endif
+        /// <summary>The vault_ocid property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VaultOcid { get => _explicitNullValueVaultOcid; set { _explicitNullValueVaultOcid = value; AdditionalData?.Remove("vault_ocid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vault_ocid"); else _explicitNullProperties?.Remove("vault_ocid"); } }
+        private string? _explicitNullValueVaultOcid = default!;
+#nullable restore
+#else
+        public string VaultOcid { get => _explicitNullValueVaultOcid; set { _explicitNullValueVaultOcid = value; AdditionalData?.Remove("vault_ocid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vault_ocid"); else _explicitNullProperties?.Remove("vault_ocid"); } }
+        private string _explicitNullValueVaultOcid = default!;
 #endif
         /// <summary>The vault_uri property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -318,7 +366,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "api_project_ids", n => { ApiProjectIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "audience", n => { Audience = n.GetStringValue(); } },
@@ -326,7 +374,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "key_name", n => { KeyName = n.GetStringValue(); } },
+                { "key_ocid", n => { KeyOcid = n.GetStringValue(); } },
                 { "key_version", n => { KeyVersion = n.GetStringValue(); } },
+                { "key_version_ocid", n => { KeyVersionOcid = n.GetStringValue(); } },
                 { "kms_arn", n => { KmsArn = n.GetStringValue(); } },
                 { "kms_key_location", n => { KmsKeyLocation = n.GetStringValue(); } },
                 { "kms_key_name", n => { KmsKeyName = n.GetStringValue(); } },
@@ -336,9 +386,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "object", n => { Object = n.GetStringValue(); } },
                 { "purpose", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExternalKeyPurpose>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePurpose = default; _explicitNullProperties?.Remove("purpose"); AdditionalData["purpose"] = unknown; } else { Purpose = parsed; AdditionalData.Remove("purpose"); } } },
+                { "region", n => { Region = n.GetStringValue(); } },
                 { "role_arn", n => { RoleArn = n.GetStringValue(); } },
                 { "tenant_id", n => { TenantId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
+                { "vault_ocid", n => { VaultOcid = n.GetStringValue(); } },
                 { "vault_uri", n => { VaultUri = n.GetStringValue(); } },
                 { "workload_identity_pool_id", n => { WorkloadIdentityPoolId = n.GetStringValue(); } },
                 { "workload_identity_project_number", n => { WorkloadIdentityProjectNumber = n.GetStringValue(); } },
@@ -359,7 +411,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("key_name", KeyName);
+            writer.WriteStringValue("key_ocid", KeyOcid);
             writer.WriteStringValue("key_version", KeyVersion);
+            writer.WriteStringValue("key_version_ocid", KeyVersionOcid);
             writer.WriteStringValue("kms_arn", KmsArn);
             writer.WriteStringValue("kms_key_location", KmsKeyLocation);
             writer.WriteStringValue("kms_key_name", KmsKeyName);
@@ -369,9 +423,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("object", Object);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExternalKeyPurpose>("purpose", Purpose);
+            writer.WriteStringValue("region", Region);
             writer.WriteStringValue("role_arn", RoleArn);
             writer.WriteStringValue("tenant_id", TenantId);
             writer.WriteStringValue("type", Type);
+            writer.WriteStringValue("vault_ocid", VaultOcid);
             writer.WriteStringValue("vault_uri", VaultUri);
             writer.WriteStringValue("workload_identity_pool_id", WorkloadIdentityPoolId);
             writer.WriteStringValue("workload_identity_project_number", WorkloadIdentityProjectNumber);

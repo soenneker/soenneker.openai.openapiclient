@@ -8,8 +8,9 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Reference to a prompt template and its variables.[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+    /// Reference to a prompt template and its variables.This field is deprecated in favor of[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BetaPrompt : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {

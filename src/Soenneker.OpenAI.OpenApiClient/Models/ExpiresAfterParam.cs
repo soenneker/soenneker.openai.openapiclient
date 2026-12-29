@@ -26,9 +26,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`. Note that the anchor is the file creation time, not the time the batch is created.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreatedAtAnchor? Anchor { get => _explicitNullValueAnchor; set { _explicitNullValueAnchor = value; AdditionalData?.Remove("anchor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("anchor"); else _explicitNullProperties?.Remove("anchor"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreatedAtAnchor? _explicitNullValueAnchor = default!;
+        /// <summary>Base timestamp used to calculate expiration. Currently fixed to `created_at`.</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ExpiresAfterParamAnchor? Anchor { get => _explicitNullValueAnchor; set { _explicitNullValueAnchor = value; AdditionalData?.Remove("anchor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("anchor"); else _explicitNullProperties?.Remove("anchor"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ExpiresAfterParamAnchor? _explicitNullValueAnchor = default!;
         /// <summary>Number of seconds after the anchor when the session expires.</summary>
         public long? Seconds { get => _explicitNullValueSeconds; set { _explicitNullValueSeconds = value; AdditionalData?.Remove("seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seconds"); else _explicitNullProperties?.Remove("seconds"); } }
         private long? _explicitNullValueSeconds = default!;
@@ -57,7 +57,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "anchor", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreatedAtAnchor>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAnchor = default; _explicitNullProperties?.Remove("anchor"); AdditionalData["anchor"] = unknown; } else { Anchor = parsed; AdditionalData.Remove("anchor"); } } },
+                { "anchor", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExpiresAfterParamAnchor>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAnchor = default; _explicitNullProperties?.Remove("anchor"); AdditionalData["anchor"] = unknown; } else { Anchor = parsed; AdditionalData.Remove("anchor"); } } },
                 { "seconds", n => { Seconds = n.GetLongValue(); } },
             };
         }
@@ -68,7 +68,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreatedAtAnchor>("anchor", Anchor);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExpiresAfterParamAnchor>("anchor", Anchor);
             writer.WriteLongValue("seconds", Seconds);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

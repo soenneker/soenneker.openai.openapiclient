@@ -53,6 +53,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             return mappingValue switch
             {
                 "apply_patch" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolApplyPatchToolParam(),
+                "clock" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolClockToolParam(),
                 "code_interpreter" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolCodeInterpreterTool(),
                 "computer" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolComputerTool(),
                 "computer_use_preview" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolComputerUsePreviewTool(),
@@ -60,12 +61,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 "file_search" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolFileSearchTool(),
                 "function" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolFunctionTool(),
                 "image_generation" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolImageGenTool(),
-                "local_shell" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolLocalShellToolParam(),
                 "mcp" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolMcpTool(),
                 "namespace" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolNamespaceToolParam(),
                 "programmatic_tool_calling" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolProgrammaticToolCallingParam(),
                 "shell" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolFunctionShellToolParam(),
                 "tool_search" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolSearchToolParamVariant(),
+                "video_read" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolResponseVideoReadTool(),
                 "web_search" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolWebSearchTool(),
                 "web_search_2025_08_26" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolWebSearchTool(),
                 "web_search_preview" => new global::Soenneker.OpenAI.OpenApiClient.Models.ToolWebSearchPreviewTool(),

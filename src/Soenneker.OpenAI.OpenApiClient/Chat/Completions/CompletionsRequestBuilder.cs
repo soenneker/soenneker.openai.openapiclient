@@ -47,7 +47,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions
         {
         }
         /// <summary>
-        /// List stored Chat Completions. Only Chat Completions that have been storedwith the `store` parameter set to `true` will be returned.
+        /// List chat completions stored with `store: true` or by default throughyour project&apos;s [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -115,7 +115,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.CreateChatCompletionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List stored Chat Completions. Only Chat Completions that have been storedwith the `store` parameter set to `true` will be returned.
+        /// List chat completions stored with `store: true` or by default throughyour project&apos;s [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,7 +165,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions
             return new global::Soenneker.OpenAI.OpenApiClient.Chat.Completions.CompletionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List stored Chat Completions. Only Chat Completions that have been storedwith the `store` parameter set to `true` will be returned.
+        /// List chat completions stored with `store: true` or by default throughyour project&apos;s [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CompletionsRequestBuilderGetQueryParameters 

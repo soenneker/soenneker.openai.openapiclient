@@ -46,9 +46,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string SelectedOption { get => _explicitNullValueSelectedOption; set { _explicitNullValueSelectedOption = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selected_option"); else _explicitNullProperties?.Remove("selected_option"); } }
         private string _explicitNullValueSelectedOption = default!;
 #endif
-        /// <summary>The type of the object. Always `browser_authentication`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationType? _explicitNullValueType = default!;
+        /// <summary>The type property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserAuthenticationOneOf1Variant_type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserAuthenticationOneOf1Variant_type? _explicitNullValueType = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -69,7 +69,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             {
                 { "fields", n => { Fields = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationFieldValueParam>(global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationFieldValueParam.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "selected_option", n => { SelectedOption = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserAuthenticationOneOf1Variant_type>(); } },
             };
         }
         /// <summary>
@@ -82,7 +82,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationFieldValueParam>("fields", Fields);
             writer.WriteStringValue("selected_option", SelectedOption);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BrowserAuthenticationType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ComputerUseApprovalResponseParamBrowserAuthenticationOneOf1Variant_type>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

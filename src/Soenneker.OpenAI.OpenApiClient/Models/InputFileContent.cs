@@ -115,7 +115,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "detail", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.FileInputDetail>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDetail = default; _explicitNullProperties?.Remove("detail"); AdditionalData["detail"] = unknown; } else { Detail = parsed; AdditionalData.Remove("detail"); } } },
                 { "file_data", n => { FileData = n.GetStringValue(); } },

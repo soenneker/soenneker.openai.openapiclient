@@ -53,6 +53,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             {
                 "aws" => new global::Soenneker.OpenAI.OpenApiClient.Models.CreateExternalStorageBodyProviderAwsExternalStorageProviderParams(),
                 "azure" => new global::Soenneker.OpenAI.OpenApiClient.Models.CreateExternalStorageBodyProviderAzureExternalStorageProviderParams(),
+                "custom_endpoint" => new global::Soenneker.OpenAI.OpenApiClient.Models.CreateExternalStorageBodyProviderCustomEndpointProviderParams(),
                 "gcp" => new global::Soenneker.OpenAI.OpenApiClient.Models.CreateExternalStorageBodyProviderGcpExternalStorageProviderParams(),
                 "oci" => new global::Soenneker.OpenAI.OpenApiClient.Models.CreateExternalStorageBodyProviderOciExternalStorageProviderParams(),
                 _ => new global::Soenneker.OpenAI.OpenApiClient.Models.CreateExternalStorageBodyProvider(),

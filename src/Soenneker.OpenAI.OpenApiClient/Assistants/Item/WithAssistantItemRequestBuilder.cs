@@ -34,7 +34,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants.Item
         {
         }
         /// <summary>
-        /// Delete an assistant.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Delete an assistant.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.DeleteAssistantResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -60,7 +60,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.DeleteAssistantResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.DeleteAssistantResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves an assistant.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Retrieves an assistant.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -86,7 +86,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Modifies an assistant.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Modifies an assistant.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject"/></returns>
         /// <param name="body">The request body</param>
@@ -114,7 +114,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.AssistantObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an assistant.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Delete an assistant.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -134,7 +134,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants.Item
             return requestInfo;
         }
         /// <summary>
-        /// Retrieves an assistant.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Retrieves an assistant.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -154,7 +154,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Assistants.Item
             return requestInfo;
         }
         /// <summary>
-        /// Modifies an assistant.
+        /// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).Historical operation — Modifies an assistant.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

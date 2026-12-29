@@ -35,7 +35,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationRequestInput Input { get => _explicitNullValueInput; set { _explicitNullValueInput = value; AdditionalData?.Remove("input"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input"); else _explicitNullProperties?.Remove("input"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationRequestInput _explicitNullValueInput = default!;
 #endif
-        /// <summary>The content moderation model you would like to use. Learn more in[the moderation guide](https://developers.openai.com/api/docs/guides/moderation), and learn aboutavailable models [here](https://developers.openai.com/api/docs/guides/moderation).</summary>
+        /// <summary>Use `omni-moderation-latest` for [text and image moderation](https://developers.openai.com/api/docs/guides/moderation).Approved organizations can use `omni-moderation-csam-latest` with a single `image_url` input.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }

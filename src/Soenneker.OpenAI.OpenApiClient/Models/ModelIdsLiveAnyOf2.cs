@@ -12,5 +12,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         GptLive1,
         #pragma warning restore CS1591
+        [EnumMember(Value = "gpt-live-1.1")]
+        #pragma warning disable CS1591
+        GptLive11,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "gpt-live-1.2")]
+        #pragma warning disable CS1591
+        GptLive12,
+        #pragma warning restore CS1591
     }
 }

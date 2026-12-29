@@ -78,7 +78,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Invites
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.InviteListResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.InviteListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
+        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.Admin API keys currently cannot create invites with `role=owner`, even if the key has all permissions and was created by an organization owner. To invite an organization owner, use the [Members page](https://platform.openai.com/settings/organization/team) while signed in as an organization owner.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.Invite"/></returns>
         /// <param name="body">The request body</param>
@@ -128,7 +128,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Invites
             return requestInfo;
         }
         /// <summary>
-        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.
+        /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to the organization.Admin API keys currently cannot create invites with `role=owner`, even if the key has all permissions and was created by an organization owner. To invite an organization owner, use the [Members page](https://platform.openai.com/settings/organization/team) while signed in as an organization owner.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

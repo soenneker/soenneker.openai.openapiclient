@@ -39,11 +39,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private string _explicitNullValueData = default!;
 #endif
         /// <summary>The media type of the inline skill payload. Must be `application/zip`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType? MediaType { get => _explicitNullValueMediaType; set { _explicitNullValueMediaType = value; AdditionalData?.Remove("media_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_type"); else _explicitNullProperties?.Remove("media_type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType? _explicitNullValueMediaType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamMediaType? MediaType { get => _explicitNullValueMediaType; set { _explicitNullValueMediaType = value; AdditionalData?.Remove("media_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_type"); else _explicitNullProperties?.Remove("media_type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamMediaType? _explicitNullValueMediaType = default!;
         /// <summary>The type of the inline skill source. Must be `base64`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type? _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamType? _explicitNullValueType = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParam"/> and sets the default values.
         /// </summary>
@@ -70,8 +70,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetStringValue(); } },
-                { "media_type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMediaType = default; _explicitNullProperties?.Remove("media_type"); AdditionalData["media_type"] = unknown; } else { MediaType = parsed; AdditionalData.Remove("media_type"); } } },
-                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "media_type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamMediaType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMediaType = default; _explicitNullProperties?.Remove("media_type"); AdditionalData["media_type"] = unknown; } else { MediaType = parsed; AdditionalData.Remove("media_type"); } } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
         /// <summary>
@@ -82,8 +82,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("data", Data);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType>("media_type", MediaType);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type>("type", Type);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamMediaType>("media_type", MediaType);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.LiveInlineSkillSourceParamType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

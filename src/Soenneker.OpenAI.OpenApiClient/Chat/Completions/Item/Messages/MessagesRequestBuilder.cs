@@ -34,7 +34,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item.Messages
         {
         }
         /// <summary>
-        /// Get the messages in a stored chat completion. Only Chat Completions thathave been created with the `store` parameter set to `true` will bereturned.
+        /// Get the messages in a stored chat completion.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionMessageList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item.Messages
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionMessageList>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ChatCompletionMessageList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the messages in a stored chat completion. Only Chat Completions thathave been created with the `store` parameter set to `true` will bereturned.
+        /// Get the messages in a stored chat completion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item.Messages
             return new global::Soenneker.OpenAI.OpenApiClient.Chat.Completions.Item.Messages.MessagesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get the messages in a stored chat completion. Only Chat Completions thathave been created with the `store` parameter set to `true` will bereturned.
+        /// Get the messages in a stored chat completion.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MessagesRequestBuilderGetQueryParameters 

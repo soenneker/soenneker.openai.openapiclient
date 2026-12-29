@@ -24,6 +24,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("enforcement") is { } nullNodeEnforcement && nullNodeEnforcement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enforcement = null;
             if (parseNode.GetChildNode("interval") is null) { _explicitNullValueInterval = default!; _explicitNullProperties?.Remove("interval"); }
             else if (parseNode.GetChildNode("interval") is { } nullNodeInterval && nullNodeInterval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Interval = null;
+            if (parseNode.GetChildNode("notification_channel") is null) { _explicitNullValueNotificationChannel = default!; _explicitNullProperties?.Remove("notification_channel"); }
+            else if (parseNode.GetChildNode("notification_channel") is { } nullNodeNotificationChannel && nullNodeNotificationChannel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotificationChannel = null;
             if (parseNode.GetChildNode("object") is null) { _explicitNullValueObject = default!; _explicitNullProperties?.Remove("object"); }
             else if (parseNode.GetChildNode("object") is { } nullNodeObject && nullNodeObject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Object = null;
             if (parseNode.GetChildNode("threshold_amount") is null) { _explicitNullValueThresholdAmount = default!; _explicitNullProperties?.Remove("threshold_amount"); }
@@ -62,6 +64,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string Interval { get => _explicitNullValueInterval; set { _explicitNullValueInterval = value; AdditionalData?.Remove("interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interval"); else _explicitNullProperties?.Remove("interval"); } }
         private string _explicitNullValueInterval = default!;
 #endif
+        /// <summary>Email notifications sent when the hard spend limit is reached.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel? NotificationChannel { get => _explicitNullValueNotificationChannel; set { _explicitNullValueNotificationChannel = value; AdditionalData?.Remove("notification_channel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notification_channel"); else _explicitNullProperties?.Remove("notification_channel"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel? _explicitNullValueNotificationChannel = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel NotificationChannel { get => _explicitNullValueNotificationChannel; set { _explicitNullValueNotificationChannel = value; AdditionalData?.Remove("notification_channel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notification_channel"); else _explicitNullProperties?.Remove("notification_channel"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel _explicitNullValueNotificationChannel = default!;
+#endif
         /// <summary>The object type, which is always `organization.spend_limit`.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.OrganizationSpendLimitObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; AdditionalData?.Remove("object"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.OrganizationSpendLimitObject? _explicitNullValueObject = default!;
@@ -91,11 +103,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "enforcement", n => { Enforcement = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SpendLimitEnforcement>(global::Soenneker.OpenAI.OpenApiClient.Models.SpendLimitEnforcement.CreateFromDiscriminatorValue); } },
                 { "interval", n => { Interval = n.GetStringValue(); } },
+                { "notification_channel", n => { NotificationChannel = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel>(global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel.CreateFromDiscriminatorValue); } },
                 { "object", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.OrganizationSpendLimitObject>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueObject = default; _explicitNullProperties?.Remove("object"); AdditionalData["object"] = unknown; } else { Object = parsed; AdditionalData.Remove("object"); } } },
                 { "threshold_amount", n => { ThresholdAmount = n.GetIntValue(); } },
             };
@@ -110,6 +123,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.SpendLimitEnforcement>("enforcement", Enforcement);
             writer.WriteStringValue("interval", Interval);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.EmailNotificationChannel>("notification_channel", NotificationChannel);
             writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.OrganizationSpendLimitObject>("object", Object);
             writer.WriteIntValue("threshold_amount", ThresholdAmount);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

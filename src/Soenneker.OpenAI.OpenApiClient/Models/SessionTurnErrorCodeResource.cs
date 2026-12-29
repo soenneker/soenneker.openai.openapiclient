@@ -23,6 +23,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         UsageLimitExceeded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "api_key_spend_limit_exceeded")]
+        #pragma warning disable CS1591
+        ApiKeySpendLimitExceeded,
+        #pragma warning restore CS1591
         [EnumMember(Value = "project_spend_limit_exceeded")]
         #pragma warning disable CS1591
         ProjectSpendLimitExceeded,
@@ -62,6 +66,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         [EnumMember(Value = "misalignment_policy_violation")]
         #pragma warning disable CS1591
         MisalignmentPolicyViolation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "audio_input_unavailable")]
+        #pragma warning disable CS1591
+        AudioInputUnavailable,
         #pragma warning restore CS1591
         [EnumMember(Value = "connection_failed")]
         #pragma warning disable CS1591

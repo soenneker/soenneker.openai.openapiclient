@@ -78,8 +78,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private string _explicitNullValueModel = default!;
 #endif
         /// <summary>The object type, which was always `moderation_result` for successful moderation results.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultType? _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyType? _explicitNullValueType = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBody"/> and sets the default values.
         /// </summary>
@@ -103,14 +103,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "categories", n => { Categories = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoriesProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoriesProperty.CreateFromDiscriminatorValue); } },
                 { "category_applied_input_types", n => { CategoryAppliedInputTypes = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoryAppliedInputTypesProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoryAppliedInputTypesProperty.CreateFromDiscriminatorValue); } },
                 { "category_scores", n => { CategoryScores = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoryScoresProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoryScoresProperty.CreateFromDiscriminatorValue); } },
                 { "flagged", n => { Flagged = n.GetBoolValue(); } },
                 { "model", n => { Model = n.GetStringValue(); } },
-                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
         /// <summary>
@@ -125,7 +125,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyCategoryScoresProperty>("category_scores", CategoryScores);
             writer.WriteBoolValue("flagged", Flagged);
             writer.WriteStringValue("model", Model);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultType>("type", Type);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaModerationResultBodyType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -36,12 +36,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string Data { get => _explicitNullValueData; set { _explicitNullValueData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private string _explicitNullValueData = default!;
 #endif
-        /// <summary>The media type of the inline skill payload. Must be `application/zip`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType? MediaType { get => _explicitNullValueMediaType; set { _explicitNullValueMediaType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_type"); else _explicitNullProperties?.Remove("media_type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType? _explicitNullValueMediaType = default!;
-        /// <summary>The type of the inline skill source. Must be `base64`.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type? _explicitNullValueType = default!;
+        /// <summary>The archive media type, always `application/zip`.</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64MediaType? MediaType { get => _explicitNullValueMediaType; set { _explicitNullValueMediaType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_type"); else _explicitNullProperties?.Remove("media_type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64MediaType? _explicitNullValueMediaType = default!;
+        /// <summary>The type of the object. Always `base64`.</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64Type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64Type? _explicitNullValueType = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -61,8 +61,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetStringValue(); } },
-                { "media_type", n => { MediaType = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType>(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type>(); } },
+                { "media_type", n => { MediaType = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64MediaType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64Type>(); } },
             };
         }
         /// <summary>
@@ -73,8 +73,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("data", Data);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ApplicationZipMediaType>("media_type", MediaType);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.Base64Type>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64MediaType>("media_type", MediaType);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.InlineCapabilitySourceParamBase64Type>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

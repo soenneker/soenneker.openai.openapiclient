@@ -74,7 +74,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "input_tokens", n => { InputTokens = n.GetLongValue(); } },
                 { "input_tokens_details", n => { InputTokensDetails = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.InputTokensDetailsResource>(global::Soenneker.OpenAI.OpenApiClient.Models.InputTokensDetailsResource.CreateFromDiscriminatorValue); } },

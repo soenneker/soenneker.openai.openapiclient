@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Configuration for turn detection. Can be set to `null` to turn off. ServerVAD means that the model will detect the start and end of speech based onaudio volume and respond at the end of user speech.
+    /// This field is `null` when voice activity detection (VAD) is disabled.Server VAD detects when speech starts and stops based on audio volume.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RealtimeTranscriptionSessionCreateResponseTurnDetection : IAdditionalDataHolder, IParsable
@@ -72,7 +72,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "prefix_padding_ms", n => { PrefixPaddingMs = n.GetIntValue(); } },
                 { "silence_duration_ms", n => { SilenceDurationMs = n.GetIntValue(); } },

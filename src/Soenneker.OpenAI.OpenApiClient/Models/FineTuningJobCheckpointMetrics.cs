@@ -80,7 +80,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "full_valid_loss", n => { FullValidLoss = n.GetDoubleValue(); } },
                 { "full_valid_mean_token_accuracy", n => { FullValidMeanTokenAccuracy = n.GetDoubleValue(); } },

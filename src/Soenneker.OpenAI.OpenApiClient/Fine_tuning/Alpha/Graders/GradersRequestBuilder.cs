@@ -17,11 +17,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders
     public partial class GradersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The run property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Run.RunRequestBuilder Run
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Run.RunRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The validate property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate.ValidateRequestBuilder Validate
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate.ValidateRequestBuilder(PathParameters, RequestAdapter);

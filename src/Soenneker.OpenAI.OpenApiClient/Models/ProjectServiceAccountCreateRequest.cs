@@ -23,6 +23,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("expires_in_seconds") is { } nullNodeExpiresInSeconds && nullNodeExpiresInSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpiresInSeconds = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("spend_limit") is null) { _explicitNullValueSpendLimit = default!; _explicitNullProperties?.Remove("spend_limit"); }
+            else if (parseNode.GetChildNode("spend_limit") is { } nullNodeSpendLimit && nullNodeSpendLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpendLimit = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -42,6 +44,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit? SpendLimit { get => _explicitNullValueSpendLimit; set { _explicitNullValueSpendLimit = value; AdditionalData?.Remove("spend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spend_limit"); else _explicitNullProperties?.Remove("spend_limit"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit? _explicitNullValueSpendLimit = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit SpendLimit { get => _explicitNullValueSpendLimit; set { _explicitNullValueSpendLimit = value; AdditionalData?.Remove("spend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spend_limit"); else _explicitNullProperties?.Remove("spend_limit"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit _explicitNullValueSpendLimit = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ProjectServiceAccountCreateRequest"/> and sets the default values.
@@ -66,11 +78,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "create_service_account_only", n => { CreateServiceAccountOnly = n.GetBoolValue(); } },
                 { "expires_in_seconds", n => { ExpiresInSeconds = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "spend_limit", n => { SpendLimit = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit>(global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -83,6 +96,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteBoolValue("create_service_account_only", CreateServiceAccountOnly);
             writer.WriteIntValue("expires_in_seconds", ExpiresInSeconds);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.PropertiesSpendLimit>("spend_limit", SpendLimit);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

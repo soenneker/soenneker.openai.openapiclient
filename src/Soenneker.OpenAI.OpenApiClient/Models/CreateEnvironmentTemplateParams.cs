@@ -53,12 +53,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop? Desktop { get => _explicitNullValueDesktop; set { _explicitNullValueDesktop = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("desktop"); else _explicitNullProperties?.Remove("desktop"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop? _explicitNullValueDesktop = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop? Desktop { get => _explicitNullValueDesktop; set { _explicitNullValueDesktop = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("desktop"); else _explicitNullProperties?.Remove("desktop"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop? _explicitNullValueDesktop = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop Desktop { get => _explicitNullValueDesktop; set { _explicitNullValueDesktop = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("desktop"); else _explicitNullProperties?.Remove("desktop"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop _explicitNullValueDesktop = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop Desktop { get => _explicitNullValueDesktop; set { _explicitNullValueDesktop = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("desktop"); else _explicitNullProperties?.Remove("desktop"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop _explicitNullValueDesktop = default!;
 #endif
         /// <summary>Environment variables made available to the agent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -93,22 +93,22 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork? Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork? _explicitNullValueNetwork = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork? Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork? _explicitNullValueNetwork = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork _explicitNullValueNetwork = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork _explicitNullValueNetwork = default!;
 #endif
         /// <summary>Packages to install in the environment. Defaults to empty package lists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages? Packages { get => _explicitNullValuePackages; set { _explicitNullValuePackages = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages"); else _explicitNullProperties?.Remove("packages"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages? _explicitNullValuePackages = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages? Packages { get => _explicitNullValuePackages; set { _explicitNullValuePackages = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages"); else _explicitNullProperties?.Remove("packages"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages? _explicitNullValuePackages = default!;
 #nullable restore
 #else
-        public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages Packages { get => _explicitNullValuePackages; set { _explicitNullValuePackages = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages"); else _explicitNullProperties?.Remove("packages"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages _explicitNullValuePackages = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages Packages { get => _explicitNullValuePackages; set { _explicitNullValuePackages = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages"); else _explicitNullProperties?.Remove("packages"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages _explicitNullValuePackages = default!;
 #endif
         /// <summary>Plugins provided as inline ZIP archives. Defaults to an empty list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -156,15 +156,15 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "capability_directories", n => { CapabilityDirectories = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "desktop", n => { Desktop = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop.CreateFromDiscriminatorValue); } },
+                { "desktop", n => { Desktop = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop>(global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop.CreateFromDiscriminatorValue); } },
                 { "env", n => { Env = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentTemplateParamsEnvProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentTemplateParamsEnvProperty.CreateFromDiscriminatorValue); } },
                 { "files", n => { Files = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.HostedEnvironmentFileParam>(global::Soenneker.OpenAI.OpenApiClient.Models.HostedEnvironmentFileParam.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "network", n => { Network = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork.CreateFromDiscriminatorValue); } },
-                { "packages", n => { Packages = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages>(global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages.CreateFromDiscriminatorValue); } },
+                { "network", n => { Network = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork>(global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork.CreateFromDiscriminatorValue); } },
+                { "packages", n => { Packages = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages>(global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages.CreateFromDiscriminatorValue); } },
                 { "plugins", n => { Plugins = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.HostedPluginParam>(global::Soenneker.OpenAI.OpenApiClient.Models.HostedPluginParam.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "setup_commands", n => { SetupCommands = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.SetupCommandParam>(global::Soenneker.OpenAI.OpenApiClient.Models.SetupCommandParam.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "skills", n => { Skills = n.GetCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.HostedSkillParam>(global::Soenneker.OpenAI.OpenApiClient.Models.HostedSkillParam.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -178,12 +178,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("capability_directories", CapabilityDirectories);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedDesktop>("desktop", Desktop);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedDesktop>("desktop", Desktop);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentTemplateParamsEnvProperty>("env", Env);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.HostedEnvironmentFileParam>("files", Files);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedNetwork>("network", Network);
-            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.CreateEnvironmentParamOpenaiHostedPackages>("packages", Packages);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedNetwork>("network", Network);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.AgentEnvironmentParamOpenaiHostedPackages>("packages", Packages);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.HostedPluginParam>("plugins", Plugins);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.SetupCommandParam>("setup_commands", SetupCommands);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenAI.OpenApiClient.Models.HostedSkillParam>("skills", Skills);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

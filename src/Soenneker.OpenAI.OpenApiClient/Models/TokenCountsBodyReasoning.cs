@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// **gpt-5 and o-series models only** Configuration options for [reasoning models](https://developers.openai.com/api/docs/guides/reasoning).
+    /// Configuration options for [reasoning models](https://developers.openai.com/api/docs/guides/reasoning).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TokenCountsBodyReasoning : IAdditionalDataHolder, IParsable
@@ -22,6 +22,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("context") is { } nullNodeContext && nullNodeContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Context = null;
             if (parseNode.GetChildNode("effort") is null) { _explicitNullValueEffort = default!; _explicitNullProperties?.Remove("effort"); }
             else if (parseNode.GetChildNode("effort") is { } nullNodeEffort && nullNodeEffort.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Effort = null;
+            if (parseNode.GetChildNode("experimental") is null) { _explicitNullValueExperimental = default!; _explicitNullProperties?.Remove("experimental"); }
+            else if (parseNode.GetChildNode("experimental") is { } nullNodeExperimental && nullNodeExperimental.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Experimental = null;
             if (parseNode.GetChildNode("generate_summary") is null) { _explicitNullValueGenerateSummary = default!; _explicitNullProperties?.Remove("generate_summary"); }
             else if (parseNode.GetChildNode("generate_summary") is { } nullNodeGenerateSummary && nullNodeGenerateSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GenerateSummary = null;
             if (parseNode.GetChildNode("mode") is null) { _explicitNullValueMode = default!; _explicitNullProperties?.Remove("mode"); }
@@ -42,7 +44,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningContext Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningContext _explicitNullValueContext = default!;
 #endif
-        /// <summary>Constrains effort on reasoning for reasoning models. Currently supportedvalues are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.Reducing reasoning effort can result in faster responses and fewer tokensused on reasoning in a response. Not all reasoning models support everyvalue. See the[reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)for model-specific support.</summary>
+        /// <summary>Controls how much the model reasons. Lower effort can reduce latency andreasoning token use. Supported values and defaults depend on the modeland API. Values can include `none`, `minimal`, `low`, `medium`, `high`,`xhigh`, and `max`.The schema lists `medium` as the default. If you omit this field, themodel&apos;s default can be `none`. If you need `medium`, set it explicitlywhen supported. A client that inserts `medium` can enable reasoning andcause the API to reject a custom `temperature` or `top_p`.When creating a response, use `reasoning.effort`. In Chat Completions,use `reasoning_effort`. The same model can accept `max` on Responsesand reject it on Chat Completions. Chat Completions can reject anexplicit `null`. See the[reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort? Effort { get => _explicitNullValueEffort; set { _explicitNullValueEffort = value; AdditionalData?.Remove("effort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("effort"); else _explicitNullProperties?.Remove("effort"); } }
@@ -51,6 +53,16 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 #else
         public global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort Effort { get => _explicitNullValueEffort; set { _explicitNullValueEffort = value; AdditionalData?.Remove("effort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("effort"); else _explicitNullProperties?.Remove("effort"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort _explicitNullValueEffort = default!;
+#endif
+        /// <summary>Experimental reasoning capabilities.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam? Experimental { get => _explicitNullValueExperimental; set { _explicitNullValueExperimental = value; AdditionalData?.Remove("experimental"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experimental"); else _explicitNullProperties?.Remove("experimental"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam? _explicitNullValueExperimental = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam Experimental { get => _explicitNullValueExperimental; set { _explicitNullValueExperimental = value; AdditionalData?.Remove("experimental"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experimental"); else _explicitNullProperties?.Remove("experimental"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam _explicitNullValueExperimental = default!;
 #endif
         /// <summary>**Deprecated:** use `summary` instead.A summary of the reasoning performed by the model. This can beuseful for debugging and understanding the model&apos;s reasoning process.One of `auto`, `concise`, or `detailed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -62,7 +74,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningGenerateSummary GenerateSummary { get => _explicitNullValueGenerateSummary; set { _explicitNullValueGenerateSummary = value; AdditionalData?.Remove("generate_summary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generate_summary"); else _explicitNullProperties?.Remove("generate_summary"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningGenerateSummary _explicitNullValueGenerateSummary = default!;
 #endif
-        /// <summary>Controls the reasoning execution mode for the request.When returned on a response, this is the effective execution mode.</summary>
+        /// <summary>Controls the reasoning execution mode for the request. Some modelssupport only `standard`. With those models, omit `reasoning.mode`to use the default. See[reasoning modes](https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode).When returned on a response, this is the effective execution mode.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; AdditionalData?.Remove("mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
@@ -72,7 +84,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; AdditionalData?.Remove("mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
         private string _explicitNullValueMode = default!;
 #endif
-        /// <summary>A summary of the reasoning performed by the model. This can beuseful for debugging and understanding the model&apos;s reasoning process.One of `auto`, `concise`, or `detailed`.`concise` is supported for `computer-use-preview` models and all reasoning models after `gpt-5`.</summary>
+        /// <summary>A summary of the reasoning performed by the model. This can beuseful for debugging and understanding the model&apos;s reasoning process.One of `auto`, `concise`, or `detailed`.Summary formats vary by model. Use `auto` to select the most detailed supported summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningSummary? Summary { get => _explicitNullValueSummary; set { _explicitNullValueSummary = value; AdditionalData?.Remove("summary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("summary"); else _explicitNullProperties?.Remove("summary"); } }
@@ -107,10 +119,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "context", n => { Context = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningContext>(global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningContext.CreateFromDiscriminatorValue); } },
                 { "effort", n => { Effort = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort>(global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort.CreateFromDiscriminatorValue); } },
+                { "experimental", n => { Experimental = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam>(global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam.CreateFromDiscriminatorValue); } },
                 { "generate_summary", n => { GenerateSummary = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningGenerateSummary>(global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningGenerateSummary.CreateFromDiscriminatorValue); } },
                 { "mode", n => { Mode = n.GetStringValue(); } },
                 { "summary", n => { Summary = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningSummary>(global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningSummary.CreateFromDiscriminatorValue); } },
@@ -125,6 +138,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningContext>("context", Context);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort>("effort", Effort);
+            writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ExperimentalReasoningParam>("experimental", Experimental);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningGenerateSummary>("generate_summary", GenerateSummary);
             writer.WriteStringValue("mode", Mode);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningSummary>("summary", Summary);

@@ -21,6 +21,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
         /// <summary>Gets an item from the Soenneker.OpenAI.OpenApiClient.evals.item collection</summary>
         /// <param name="position">The ID of the evaluation to retrieve.</param>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Evals.Item.WithEvalItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Evals.Item.WithEvalItemRequestBuilder this[string position]
         {
             get
@@ -47,12 +48,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
         {
         }
         /// <summary>
-        /// List evaluations for a project.
+        /// List evaluations for a project.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.EvalList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.EvalList?> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder.EvalsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -72,7 +74,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.EvalList>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.EvalList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create the structure of an evaluation that can be used to test a model&apos;s performance.An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).
+        /// Create the structure of an evaluation that can be used to test a model&apos;s performance.An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.Eval"/></returns>
         /// <param name="body">The request body</param>
@@ -80,6 +82,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.Eval?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.CreateEvalRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -101,10 +104,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.Eval>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.Eval.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List evaluations for a project.
+        /// List evaluations for a project.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder.EvalsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -120,11 +124,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
             return requestInfo;
         }
         /// <summary>
-        /// Create the structure of an evaluation that can be used to test a model&apos;s performance.An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).
+        /// Create the structure of an evaluation that can be used to test a model&apos;s performance.An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.CreateEvalRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -146,12 +151,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Evals.EvalsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List evaluations for a project.
+        /// List evaluations for a project.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EvalsRequestBuilderGetQueryParameters 

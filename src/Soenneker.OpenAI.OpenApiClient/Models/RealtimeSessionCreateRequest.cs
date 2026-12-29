@@ -124,7 +124,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public string OutputAudioFormat { get => _explicitNullValueOutputAudioFormat; set { _explicitNullValueOutputAudioFormat = value; AdditionalData?.Remove("output_audio_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("output_audio_format"); else _explicitNullProperties?.Remove("output_audio_format"); } }
         private string _explicitNullValueOutputAudioFormat = default!;
 #endif
-        /// <summary>Reference to a prompt template and its variables.[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).</summary>
+        /// <summary>Reference to a prompt template and its variables.This field is deprecated in favor of[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).OpenAI scheduled the shutdown of saved prompts for November 30, 2026.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.Prompt? Prompt { get => _explicitNullValuePrompt; set { _explicitNullValuePrompt = value; AdditionalData?.Remove("prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt"); else _explicitNullProperties?.Remove("prompt"); } }
@@ -224,7 +225,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "client_secret", n => { ClientSecret = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.RealtimeSessionCreateRequestClientSecret>(global::Soenneker.OpenAI.OpenApiClient.Models.RealtimeSessionCreateRequestClientSecret.CreateFromDiscriminatorValue); } },
                 { "input_audio_format", n => { InputAudioFormat = n.GetStringValue(); } },

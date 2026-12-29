@@ -8,6 +8,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
     public enum ProjectEventTypeEnum
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "health.alert.triggered")]
+        #pragma warning disable CS1591
+        HealthAlertTriggered,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "health.alert.resolved")]
+        #pragma warning disable CS1591
+        HealthAlertResolved,
+        #pragma warning restore CS1591
         [EnumMember(Value = "batch.completed")]
         #pragma warning disable CS1591
         BatchCompleted,
@@ -92,6 +100,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         AgentEnvironmentExpired,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agent.fleet.finished")]
+        #pragma warning disable CS1591
+        AgentFleetFinished,
+        #pragma warning restore CS1591
         [EnumMember(Value = "agent.session.created")]
         #pragma warning disable CS1591
         AgentSessionCreated,
@@ -99,6 +111,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         [EnumMember(Value = "agent.session.action_required")]
         #pragma warning disable CS1591
         AgentSessionActionRequired,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "agent.session.async_action_requested")]
+        #pragma warning disable CS1591
+        AgentSessionAsyncActionRequested,
         #pragma warning restore CS1591
         [EnumMember(Value = "agent.session.in_progress")]
         #pragma warning disable CS1591

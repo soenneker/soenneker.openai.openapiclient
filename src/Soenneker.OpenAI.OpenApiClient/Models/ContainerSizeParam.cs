@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>The hosted container size. Omission selects the medium tier.</summary>
+    /// <summary>The CPU and memory tier for a new OpenAI-hosted session environment.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ContainerSizeParam
     {

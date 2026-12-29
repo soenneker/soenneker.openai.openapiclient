@@ -21,6 +21,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
         /// <summary>Gets an item from the Soenneker.OpenAI.OpenApiClient.fine_tuning.checkpoints.item.permissions.item collection</summary>
         /// <param name="position">The ID of the fine-tuned model checkpoint permission to delete.</param>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.Item.WithPermissionItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.Item.WithPermissionItemRequestBuilder this[string position]
         {
             get
@@ -47,13 +48,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
         {
         }
         /// <summary>
-        /// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder.PermissionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,7 +76,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).This enables organization owners to share fine-tuned models with other projects in their organization.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).**NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).This enables organization owners to share fine-tuned models with other projects in their organization.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -83,6 +85,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.CreateFineTuningCheckpointPermissionRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -105,10 +108,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ListFineTuningCheckpointPermissionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder.PermissionsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -124,11 +128,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
             return requestInfo;
         }
         /// <summary>
-        /// **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).This enables organization owners to share fine-tuned models with other projects in their organization.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).**NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).This enables organization owners to share fine-tuned models with other projects in their organization.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.CreateFineTuningCheckpointPermissionRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -150,12 +155,13 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permission
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Checkpoints.Item.Permissions.PermissionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PermissionsRequestBuilderGetQueryParameters 

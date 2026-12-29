@@ -85,7 +85,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.RunGraderResponseMetadata>(global::Soenneker.OpenAI.OpenApiClient.Models.RunGraderResponseMetadata.CreateFromDiscriminatorValue); } },
                 { "model_grader_token_usage_per_model", n => { ModelGraderTokenUsagePerModel = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.RunGraderResponseModelGraderTokenUsagePerModelProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.RunGraderResponseModelGraderTokenUsagePerModelProperty.CreateFromDiscriminatorValue); } },

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>The quality of the generated image. The GPT image models support `low`,`medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,including their `2026-09-08` snapshots, also support `xhigh` and `max`.Default: `auto`.</summary>
+    /// <summary>Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ImageGenToolQuality
     {

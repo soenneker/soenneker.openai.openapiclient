@@ -54,6 +54,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 "aws" => new global::Soenneker.OpenAI.OpenApiClient.Models.V1OrganizationExternalKeysPostRequestAwsExternalKeyParams(),
                 "azure" => new global::Soenneker.OpenAI.OpenApiClient.Models.V1OrganizationExternalKeysPostRequestAzureExternalKeyParams(),
                 "gcp" => new global::Soenneker.OpenAI.OpenApiClient.Models.V1OrganizationExternalKeysPostRequestGcpExternalKeyParams(),
+                "oci" => new global::Soenneker.OpenAI.OpenApiClient.Models.V1OrganizationExternalKeysPostRequestOciExternalKeyParams(),
                 _ => new global::Soenneker.OpenAI.OpenApiClient.Models.V1OrganizationExternalKeysPostRequest(),
             };
         }

@@ -103,7 +103,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "categories", n => { Categories = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultBodyCategoriesProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultBodyCategoriesProperty.CreateFromDiscriminatorValue); } },
                 { "category_applied_input_types", n => { CategoryAppliedInputTypes = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultBodyCategoryAppliedInputTypesProperty>(global::Soenneker.OpenAI.OpenApiClient.Models.ModerationResultBodyCategoryAppliedInputTypesProperty.CreateFromDiscriminatorValue); } },

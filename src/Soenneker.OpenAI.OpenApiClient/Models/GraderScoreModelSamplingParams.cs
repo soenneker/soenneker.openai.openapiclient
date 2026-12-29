@@ -35,7 +35,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The maximum number of tokens the grader model may generate in its response.</summary>
         public int? MaxCompletionsTokens { get => _explicitNullValueMaxCompletionsTokens; set { _explicitNullValueMaxCompletionsTokens = value; AdditionalData?.Remove("max_completions_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_completions_tokens"); else _explicitNullProperties?.Remove("max_completions_tokens"); } }
         private int? _explicitNullValueMaxCompletionsTokens = default!;
-        /// <summary>Constrains effort on reasoning for reasoning models. Currently supportedvalues are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.Reducing reasoning effort can result in faster responses and fewer tokensused on reasoning in a response. Not all reasoning models support everyvalue. See the[reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)for model-specific support.</summary>
+        /// <summary>Controls how much the model reasons. Lower effort can reduce latency andreasoning token use. Supported values and defaults depend on the modeland API. Values can include `none`, `minimal`, `low`, `medium`, `high`,`xhigh`, and `max`.The schema lists `medium` as the default. If you omit this field, themodel&apos;s default can be `none`. If you need `medium`, set it explicitlywhen supported. A client that inserts `medium` can enable reasoning andcause the API to reject a custom `temperature` or `top_p`.When creating a response, use `reasoning.effort`. In Chat Completions,use `reasoning_effort`. The same model can accept `max` on Responsesand reject it on Chat Completions. Chat Completions can reject anexplicit `null`. See the[reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort? ReasoningEffort { get => _explicitNullValueReasoningEffort; set { _explicitNullValueReasoningEffort = value; AdditionalData?.Remove("reasoning_effort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasoning_effort"); else _explicitNullProperties?.Remove("reasoning_effort"); } }
@@ -78,7 +78,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "max_completions_tokens", n => { MaxCompletionsTokens = n.GetIntValue(); } },
                 { "reasoning_effort", n => { ReasoningEffort = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort>(global::Soenneker.OpenAI.OpenApiClient.Models.ReasoningEffort.CreateFromDiscriminatorValue); } },

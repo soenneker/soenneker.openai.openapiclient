@@ -22,7 +22,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("context_compression") is { } nullNodeContextCompression && nullNodeContextCompression.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContextCompression = null;
         }
 
-        /// <summary>Controls image context optimization. Defaults to `auto`, which uses the model, transport, and input to select a policy. Use `enabled` to require compression support or `disabled` to turn it off.</summary>
+        /// <summary>Controls image context compression. The default, `auto`, depends on the model, transport, and input. WebSocket and HTTP requests can represent the same tool images differently, reducing prompt cache reuse. When replaying history with the same model, pass the `enabled` or `disabled` value from the earlier response&apos;s `image.context_compression` field, if present. Models that don&apos;t support compression reject `enabled`.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.ImageContextCompression? ContextCompression { get => _explicitNullValueContextCompression; set { _explicitNullValueContextCompression = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context_compression"); else _explicitNullProperties?.Remove("context_compression"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.ImageContextCompression? _explicitNullValueContextCompression = default!;
         /// <summary>

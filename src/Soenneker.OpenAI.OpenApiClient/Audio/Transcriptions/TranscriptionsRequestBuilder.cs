@@ -34,7 +34,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Audio.Transcriptions
         {
         }
         /// <summary>
-        /// Transcribes audio into the input language.Returns a transcription object in `json`, `diarized_json`, or `verbose_json`format, plain text in `text`, `srt`, or `vtt` format, or a stream oftranscript events. Supported formats depend on the model.
+        /// Transcribes audio into the input language. Use `gpt-transcribe` for files.The legacy models used for diarization and timestamp examples are scheduled to[shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.Returns a transcription object in `json`, `diarized_json`, or `verbose_json`format, plain text in `text`, `srt`, or `vtt` format, or a stream oftranscript events. Supported formats depend on the model.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.CreateTranscription200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -75,7 +75,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Audio.Transcriptions
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.CreateTranscription200Response>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.CreateTranscription200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Transcribes audio into the input language.Returns a transcription object in `json`, `diarized_json`, or `verbose_json`format, plain text in `text`, `srt`, or `vtt` format, or a stream oftranscript events. Supported formats depend on the model.
+        /// Transcribes audio into the input language. Use `gpt-transcribe` for files.The legacy models used for diarization and timestamp examples are scheduled to[shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.Returns a transcription object in `json`, `diarized_json`, or `verbose_json`format, plain text in `text`, `srt`, or `vtt` format, or a stream oftranscript events. Supported formats depend on the model.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

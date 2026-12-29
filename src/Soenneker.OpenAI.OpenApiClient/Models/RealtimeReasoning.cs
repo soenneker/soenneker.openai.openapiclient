@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
+    /// Configuration for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RealtimeReasoning : IAdditionalDataHolder, IParsable
@@ -24,7 +24,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Constrains effort on reasoning for reasoning-capable Realtime models such as`gpt-realtime-2`.</summary>
+        /// <summary>Constrains effort on reasoning for reasoning-capable Realtime models such as`gpt-realtime-2.1`.</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Models.RealtimeReasoningEffort? Effort { get => _explicitNullValueEffort; set { _explicitNullValueEffort = value; AdditionalData?.Remove("effort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("effort"); else _explicitNullProperties?.Remove("effort"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.RealtimeReasoningEffort? _explicitNullValueEffort = default!;
         /// <summary>

@@ -22,7 +22,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Usage.Completions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CompletionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/usage/completions?start_time={start_time}{&api_key_ids*,batch*,bucket_width*,end_time*,group_by*,limit*,models*,page*,project_ids*,user_ids*}", pathParameters)
+        public CompletionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/usage/completions?start_time={start_time}{&api_key_ids*,api_source*,batch*,bucket_width*,end_time*,group_by*,limit*,models*,page*,project_ids*,user_ids*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Usage.Completions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CompletionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/usage/completions?start_time={start_time}{&api_key_ids*,batch*,bucket_width*,end_time*,group_by*,limit*,models*,page*,project_ids*,user_ids*}", rawUrl)
+        public CompletionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organization/usage/completions?start_time={start_time}{&api_key_ids*,api_source*,batch*,bucket_width*,end_time*,group_by*,limit*,models*,page*,project_ids*,user_ids*}", rawUrl)
         {
         }
         /// <summary>
@@ -106,6 +106,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Usage.Completions
             [QueryParameter("api_key_ids")]
             public string[] ApiKeyIds { get; set; }
 #endif
+            /// <summary>Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include all eligible sources.</summary>
+            [QueryParameter("api_source")]
+            public global::Soenneker.OpenAI.OpenApiClient.Models.PublicUsageApiSource? ApiSource { get; set; }
             /// <summary>If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.</summary>
             [QueryParameter("batch")]
             public bool? Batch { get; set; }
@@ -115,7 +118,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Usage.Completions
             /// <summary>End time (Unix seconds) of the query time range, exclusive.</summary>
             [QueryParameter("end_time")]
             public int? EndTime { get; set; }
-            /// <summary>Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.</summary>
+            /// <summary>Group the usage data by the specified fields. Supported fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch&apos;s 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("group_by")]

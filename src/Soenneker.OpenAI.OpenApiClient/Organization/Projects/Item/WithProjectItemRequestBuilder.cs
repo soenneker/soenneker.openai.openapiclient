@@ -4,11 +4,13 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenAI.OpenApiClient.Models;
+using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_key_expiry_policy;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Archive;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Certificates;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Data_retention;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Groups;
+using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Health;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Hosted_tool_permissions;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Model_permissions;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Rate_limits;
@@ -16,6 +18,7 @@ using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Service_accounts
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Service_tier_settings;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Spend_alerts;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Spend_limit;
+using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Text_watermarking;
 using Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Users;
 using System.Collections.Generic;
 using System.IO;
@@ -30,6 +33,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithProjectItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The api_key_expiry_policy property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_key_expiry_policy.Api_key_expiry_policyRequestBuilder Api_key_expiry_policy
+        {
+            get => new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_key_expiry_policy.Api_key_expiry_policyRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The api_keys property</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Api_keys.Api_keysRequestBuilder Api_keys
         {
@@ -54,6 +62,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item
         public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Groups.GroupsRequestBuilder Groups
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Groups.GroupsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The health property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Health.HealthRequestBuilder Health
+        {
+            get => new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Health.HealthRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The hosted_tool_permissions property</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Hosted_tool_permissions.Hosted_tool_permissionsRequestBuilder Hosted_tool_permissions
@@ -89,6 +102,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item
         public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Spend_limit.Spend_limitRequestBuilder Spend_limit
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Spend_limit.Spend_limitRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The text_watermarking property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Text_watermarking.Text_watermarkingRequestBuilder Text_watermarking
+        {
+            get => new global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Text_watermarking.Text_watermarkingRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The users property</summary>
         public global::Soenneker.OpenAI.OpenApiClient.Organization.Projects.Item.Users.UsersRequestBuilder Users

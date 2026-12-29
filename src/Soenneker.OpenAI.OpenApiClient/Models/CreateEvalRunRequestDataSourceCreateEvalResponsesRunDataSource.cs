@@ -39,7 +39,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public global::Soenneker.OpenAI.OpenApiClient.Models.CreateEvalResponsesRunDataSourceInputMessages InputMessages { get => _explicitNullValueInputMessages; set { _explicitNullValueInputMessages = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_messages"); else _explicitNullProperties?.Remove("input_messages"); } }
         private global::Soenneker.OpenAI.OpenApiClient.Models.CreateEvalResponsesRunDataSourceInputMessages _explicitNullValueInputMessages = default!;
 #endif
-        /// <summary>The name of the model to use for generating completions (e.g. &quot;o3-mini&quot;).</summary>
+        /// <summary>The model to use to sample outputs with the Responses API.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }

@@ -66,8 +66,6 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 "function_call" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemFunctionToolCallResource(),
                 "function_call_output" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemFunctionToolCallOutputResource(),
                 "image_generation_call" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemImageGenToolCall(),
-                "local_shell_call" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemLocalShellToolCall(),
-                "local_shell_call_output" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemLocalShellToolCallOutput(),
                 "mcp_approval_request" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemMcpApprovalRequest(),
                 "mcp_approval_response" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemMcpApprovalResponseResource(),
                 "mcp_call" => new global::Soenneker.OpenAI.OpenApiClient.Models.ConversationItemMcpToolCall(),

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>The item type. Always computer_use_approval_request.</summary>
+    /// <summary>The type of the object. Always `computer_use_approval_request`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ComputerUseApprovalRequestType
     {

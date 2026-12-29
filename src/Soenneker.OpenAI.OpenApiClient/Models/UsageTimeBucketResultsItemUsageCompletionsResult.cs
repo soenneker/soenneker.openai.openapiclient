@@ -25,6 +25,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             else if (parseNode.GetChildNode("api_source") is { } nullNodeApiSource && nullNodeApiSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiSource = null;
             if (parseNode.GetChildNode("batch") is null) { _explicitNullValueBatch = default!; _explicitNullProperties?.Remove("batch"); }
             else if (parseNode.GetChildNode("batch") is { } nullNodeBatch && nullNodeBatch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Batch = null;
+            if (parseNode.GetChildNode("completion_window") is null) { _explicitNullValueCompletionWindow = default!; _explicitNullProperties?.Remove("completion_window"); }
+            else if (parseNode.GetChildNode("completion_window") is { } nullNodeCompletionWindow && nullNodeCompletionWindow.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletionWindow = null;
             if (parseNode.GetChildNode("input_audio_tokens") is null) { _explicitNullValueInputAudioTokens = default!; _explicitNullProperties?.Remove("input_audio_tokens"); }
             else if (parseNode.GetChildNode("input_audio_tokens") is { } nullNodeInputAudioTokens && nullNodeInputAudioTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputAudioTokens = null;
             if (parseNode.GetChildNode("input_cached_audio_tokens") is null) { _explicitNullValueInputCachedAudioTokens = default!; _explicitNullProperties?.Remove("input_cached_audio_tokens"); }
@@ -92,6 +94,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>When `group_by=batch`, this field tells whether the grouped usage result is batch or not.</summary>
         public bool? Batch { get => _explicitNullValueBatch; set { _explicitNullValueBatch = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("batch"); else _explicitNullProperties?.Remove("batch"); } }
         private bool? _explicitNullValueBatch = default!;
+        /// <summary>The completion_window property</summary>
+        public global::Soenneker.OpenAI.OpenApiClient.Models.ReportedCompletionWindow? CompletionWindow { get => _explicitNullValueCompletionWindow; set { _explicitNullValueCompletionWindow = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completion_window"); else _explicitNullProperties?.Remove("completion_window"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.ReportedCompletionWindow? _explicitNullValueCompletionWindow = default!;
         /// <summary>The aggregated number of uncached audio input tokens used.</summary>
         public int? InputAudioTokens { get => _explicitNullValueInputAudioTokens; set { _explicitNullValueInputAudioTokens = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_audio_tokens"); else _explicitNullProperties?.Remove("input_audio_tokens"); } }
         private int? _explicitNullValueInputAudioTokens = default!;
@@ -204,6 +209,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
                 { "api_key_id", n => { ApiKeyId = n.GetStringValue(); } },
                 { "api_source", n => { ApiSource = n.GetObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UsageCompletionsResultApiSource>(global::Soenneker.OpenAI.OpenApiClient.Models.UsageCompletionsResultApiSource.CreateFromDiscriminatorValue); } },
                 { "batch", n => { Batch = n.GetBoolValue(); } },
+                { "completion_window", n => { CompletionWindow = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReportedCompletionWindow>(); } },
                 { "input_audio_tokens", n => { InputAudioTokens = n.GetIntValue(); } },
                 { "input_cache_write_12h_tokens", n => { InputCacheWrite12hTokens = n.GetIntValue(); } },
                 { "input_cache_write_30m_tokens", n => { InputCacheWrite30mTokens = n.GetIntValue(); } },
@@ -238,6 +244,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
             writer.WriteStringValue("api_key_id", ApiKeyId);
             writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.UsageCompletionsResultApiSource>("api_source", ApiSource);
             writer.WriteBoolValue("batch", Batch);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.ReportedCompletionWindow>("completion_window", CompletionWindow);
             writer.WriteIntValue("input_audio_tokens", InputAudioTokens);
             writer.WriteIntValue("input_cached_audio_tokens", InputCachedAudioTokens);
             writer.WriteIntValue("input_cached_image_tokens", InputCachedImageTokens);

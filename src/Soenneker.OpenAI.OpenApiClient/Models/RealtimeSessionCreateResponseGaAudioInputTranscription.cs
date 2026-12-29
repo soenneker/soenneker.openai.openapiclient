@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.
+    /// Optional input transcription runs separately from the voice model. The transcriptmay differ from what the model heard. Set this field to `null` to turn transcription off.See [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription) for model and language options.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RealtimeSessionCreateResponseGaAudioInputTranscription : IAdditionalDataHolder, IParsable
@@ -62,7 +62,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public List<string> Languages { get => _explicitNullValueLanguages; set { _explicitNullValueLanguages = value; AdditionalData?.Remove("languages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("languages"); else _explicitNullProperties?.Remove("languages"); } }
         private List<string> _explicitNullValueLanguages = default!;
 #endif
-        /// <summary>The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.</summary>
+        /// <summary>Use `gpt-live-transcribe` for [live transcription](https://developers.openai.com/api/docs/guides/realtime-transcription).This model does not support voice activity detection (VAD). To update atranscription session over WebSocket, send `session.update` with `session.type`set to `transcription`. Set `session.audio.input.transcription` to the modeland language configuration and `session.audio.input.turn_detection` to `null`.If you omit `turn_detection`, models that support VAD keep the currentsetting. Switching to `gpt-live-transcribe` disables VAD evenwhen you omit the field.Use `gpt-transcribe` for committed audio over WebSocket.The legacy Whisper 1 and GPT-4o transcriptionmodels are scheduled to shut down on February 26, 2027.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
@@ -107,7 +107,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "keywords", n => { Keywords = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "language", n => { Language = n.GetStringValue(); } },

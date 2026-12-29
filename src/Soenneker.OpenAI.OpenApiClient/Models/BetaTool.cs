@@ -8,39 +8,152 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// A tool that can be used to generate a response.
+    /// Composed type wrapper for classes <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaApplyPatchToolParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaClockToolParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaCodeInterpreterTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerUsePreviewTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaCustomToolParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaFileSearchTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionShellToolParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaImageGenTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaMcpTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaNamespaceToolParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaProgrammaticToolCallingParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaResponseVideoReadTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParam"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchPreviewTool"/>, <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchTool"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class BetaTool : IAdditionalDataHolder, IParsable
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
-        // Track explicitly assigned nulls separately from absent properties.
-        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
+    public partial class BetaTool : IComposedTypeWrapper, IParsable
+    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
+        // Preserve ambiguous union payloads without inventing a discriminator.
+        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
+        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
-        {
-            if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
-            else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
-        }
-
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaApplyPatchToolParam"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string? _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaApplyPatchToolParam? BetaApplyPatchToolParam { get; set; }
 #nullable restore
 #else
-        public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string _explicitNullValueType = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaApplyPatchToolParam BetaApplyPatchToolParam { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaTool"/> and sets the default values.
-        /// </summary>
-        public BetaTool()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaClockToolParam"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaClockToolParam? BetaClockToolParam { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaClockToolParam BetaClockToolParam { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaCodeInterpreterTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaCodeInterpreterTool? BetaCodeInterpreterTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaCodeInterpreterTool BetaCodeInterpreterTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerTool? BetaComputerTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerTool BetaComputerTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerUsePreviewTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerUsePreviewTool? BetaComputerUsePreviewTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerUsePreviewTool BetaComputerUsePreviewTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaCustomToolParam"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaCustomToolParam? BetaCustomToolParam { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaCustomToolParam BetaCustomToolParam { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaFileSearchTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaFileSearchTool? BetaFileSearchTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaFileSearchTool BetaFileSearchTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionShellToolParam"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionShellToolParam? BetaFunctionShellToolParam { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionShellToolParam BetaFunctionShellToolParam { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionTool? BetaFunctionTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionTool BetaFunctionTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaImageGenTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaImageGenTool? BetaImageGenTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaImageGenTool BetaImageGenTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaMcpTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaMcpTool? BetaMcpTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaMcpTool BetaMcpTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaNamespaceToolParam"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaNamespaceToolParam? BetaNamespaceToolParam { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaNamespaceToolParam BetaNamespaceToolParam { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaProgrammaticToolCallingParam"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaProgrammaticToolCallingParam? BetaProgrammaticToolCallingParam { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaProgrammaticToolCallingParam BetaProgrammaticToolCallingParam { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaResponseVideoReadTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaResponseVideoReadTool? BetaResponseVideoReadTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaResponseVideoReadTool BetaResponseVideoReadTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParam"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParam? BetaToolSearchToolParam { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParam BetaToolSearchToolParam { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchPreviewTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchPreviewTool? BetaWebSearchPreviewTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchPreviewTool BetaWebSearchPreviewTool { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchTool"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchTool? BetaWebSearchTool { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchTool BetaWebSearchTool { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,28 +163,133 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-            return mappingValue switch
+            var result = new global::Soenneker.OpenAI.OpenApiClient.Models.BetaTool();
+            if("apply_patch".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
-                "apply_patch" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaApplyPatchToolParam(),
-                "code_interpreter" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaCodeInterpreterTool(),
-                "computer" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaComputerTool(),
-                "computer_use_preview" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaComputerUsePreviewTool(),
-                "custom" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaCustomToolParam(),
-                "file_search" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaFileSearchTool(),
-                "function" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaFunctionTool(),
-                "image_generation" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaImageGenTool(),
-                "local_shell" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaLocalShellToolParam(),
-                "mcp" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaMcpTool(),
-                "namespace" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaNamespaceToolParam(),
-                "programmatic_tool_calling" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaProgrammaticToolCallingParam(),
-                "shell" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaFunctionShellToolParam(),
-                "tool_search" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParamVariant(),
-                "web_search" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaWebSearchTool(),
-                "web_search_2025_08_26" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaWebSearchTool(),
-                "web_search_preview" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaWebSearchPreviewTool(),
-                "web_search_preview_2025_03_11" => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolBetaWebSearchPreviewTool(),
-                _ => new global::Soenneker.OpenAI.OpenApiClient.Models.BetaTool(),
-            };
+                
+            }
+            else if("clock".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("code_interpreter".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("computer".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("computer_use_preview".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("custom".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("file_search".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("shell".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("function".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("image_generation".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("mcp".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("namespace".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("programmatic_tool_calling".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("video_read".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("tool_search".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("web_search_preview".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("web_search".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            
+            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema4273(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3907(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3370(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3415(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7912(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5491(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3027(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3015(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6047(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema4438(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema4224(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3747(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5806(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7418(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7853(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema2887(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6778(unionPayload) } : null;
+            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
+            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
+            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
+            bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
+            bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
+            bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![7] : (bool?)false;
+            bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![8] : (bool?)false;
+            bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
+            bool? matchesUnionBranch10 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![10] : (bool?)false;
+            bool? matchesUnionBranch11 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![11] : (bool?)false;
+            bool? matchesUnionBranch12 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![12] : (bool?)false;
+            bool? matchesUnionBranch13 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![13] : (bool?)false;
+            bool? matchesUnionBranch14 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![14] : (bool?)false;
+            bool? matchesUnionBranch15 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![15] : (bool?)false;
+            bool? matchesUnionBranch16 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![16] : (bool?)false;
+            int matchingUnionBranches = 0;
+            if (matchesUnionBranch0 != false) matchingUnionBranches++;
+            if (matchesUnionBranch1 != false) matchingUnionBranches++;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            if (matchesUnionBranch3 != false) matchingUnionBranches++;
+            if (matchesUnionBranch4 != false) matchingUnionBranches++;
+            if (matchesUnionBranch5 != false) matchingUnionBranches++;
+            if (matchesUnionBranch6 != false) matchingUnionBranches++;
+            if (matchesUnionBranch7 != false) matchingUnionBranches++;
+            if (matchesUnionBranch8 != false) matchingUnionBranches++;
+            if (matchesUnionBranch9 != false) matchingUnionBranches++;
+            if (matchesUnionBranch10 != false) matchingUnionBranches++;
+            if (matchesUnionBranch11 != false) matchingUnionBranches++;
+            if (matchesUnionBranch12 != false) matchingUnionBranches++;
+            if (matchesUnionBranch13 != false) matchingUnionBranches++;
+            if (matchesUnionBranch14 != false) matchingUnionBranches++;
+            if (matchesUnionBranch15 != false) matchingUnionBranches++;
+            if (matchesUnionBranch16 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.BetaApplyPatchToolParam == null && result.BetaClockToolParam == null && result.BetaCodeInterpreterTool == null && result.BetaComputerTool == null && result.BetaComputerUsePreviewTool == null && result.BetaCustomToolParam == null && result.BetaFileSearchTool == null && result.BetaFunctionShellToolParam == null && result.BetaFunctionTool == null && result.BetaImageGenTool == null && result.BetaMcpTool == null && result.BetaNamespaceToolParam == null && result.BetaProgrammaticToolCallingParam == null && result.BetaResponseVideoReadTool == null && result.BetaToolSearchToolParam == null && result.BetaWebSearchPreviewTool == null && result.BetaWebSearchTool == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.BetaFunctionTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.BetaFileSearchTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaFileSearchTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.BetaComputerTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.BetaComputerUsePreviewTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerUsePreviewTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.BetaWebSearchTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.BetaMcpTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaMcpTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.BetaCodeInterpreterTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaCodeInterpreterTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.BetaClockToolParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaClockToolParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.BetaProgrammaticToolCallingParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaProgrammaticToolCallingParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.BetaImageGenTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaImageGenTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch10 == true && matchingUnionBranches == 1) result.BetaFunctionShellToolParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionShellToolParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch11 == true && matchingUnionBranches == 1) result.BetaCustomToolParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaCustomToolParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch12 == true && matchingUnionBranches == 1) result.BetaNamespaceToolParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaNamespaceToolParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch13 == true && matchingUnionBranches == 1) result.BetaToolSearchToolParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch14 == true && matchingUnionBranches == 1) result.BetaWebSearchPreviewTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchPreviewTool(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch15 == true && matchingUnionBranches == 1) result.BetaApplyPatchToolParam = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaApplyPatchToolParam(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch16 == true && matchingUnionBranches == 1) result.BetaResponseVideoReadTool = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.OpenAI.OpenApiClient.Models.BetaResponseVideoReadTool(), parseNode);
+            if (result.BetaApplyPatchToolParam == null && result.BetaClockToolParam == null && result.BetaCodeInterpreterTool == null && result.BetaComputerTool == null && result.BetaComputerUsePreviewTool == null && result.BetaCustomToolParam == null && result.BetaFileSearchTool == null && result.BetaFunctionShellToolParam == null && result.BetaFunctionTool == null && result.BetaImageGenTool == null && result.BetaMcpTool == null && result.BetaNamespaceToolParam == null && result.BetaProgrammaticToolCallingParam == null && result.BetaResponseVideoReadTool == null && result.BetaToolSearchToolParam == null && result.BetaWebSearchPreviewTool == null && result.BetaWebSearchTool == null) result.UnrecognizedValue = unionPayload;
+return result;
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -79,10 +297,77 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
+
+            if(BetaApplyPatchToolParam != null)
             {
-                { "type", n => { Type = n.GetStringValue(); } },
-            };
+                return BetaApplyPatchToolParam.GetFieldDeserializers();
+            }
+            else if(BetaClockToolParam != null)
+            {
+                return BetaClockToolParam.GetFieldDeserializers();
+            }
+            else if(BetaCodeInterpreterTool != null)
+            {
+                return BetaCodeInterpreterTool.GetFieldDeserializers();
+            }
+            else if(BetaComputerTool != null)
+            {
+                return BetaComputerTool.GetFieldDeserializers();
+            }
+            else if(BetaComputerUsePreviewTool != null)
+            {
+                return BetaComputerUsePreviewTool.GetFieldDeserializers();
+            }
+            else if(BetaCustomToolParam != null)
+            {
+                return BetaCustomToolParam.GetFieldDeserializers();
+            }
+            else if(BetaFileSearchTool != null)
+            {
+                return BetaFileSearchTool.GetFieldDeserializers();
+            }
+            else if(BetaFunctionShellToolParam != null)
+            {
+                return BetaFunctionShellToolParam.GetFieldDeserializers();
+            }
+            else if(BetaFunctionTool != null)
+            {
+                return BetaFunctionTool.GetFieldDeserializers();
+            }
+            else if(BetaImageGenTool != null)
+            {
+                return BetaImageGenTool.GetFieldDeserializers();
+            }
+            else if(BetaMcpTool != null)
+            {
+                return BetaMcpTool.GetFieldDeserializers();
+            }
+            else if(BetaNamespaceToolParam != null)
+            {
+                return BetaNamespaceToolParam.GetFieldDeserializers();
+            }
+            else if(BetaProgrammaticToolCallingParam != null)
+            {
+                return BetaProgrammaticToolCallingParam.GetFieldDeserializers();
+            }
+            else if(BetaResponseVideoReadTool != null)
+            {
+                return BetaResponseVideoReadTool.GetFieldDeserializers();
+            }
+            else if(BetaToolSearchToolParam != null)
+            {
+                return BetaToolSearchToolParam.GetFieldDeserializers();
+            }
+            else if(BetaWebSearchPreviewTool != null)
+            {
+                return BetaWebSearchPreviewTool.GetFieldDeserializers();
+            }
+            else if(BetaWebSearchTool != null)
+            {
+                return BetaWebSearchTool.GetFieldDeserializers();
+            }
+            return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
         /// Serializes information the current object
@@ -90,10 +375,130 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (BetaApplyPatchToolParam == null && BetaClockToolParam == null && BetaCodeInterpreterTool == null && BetaComputerTool == null && BetaComputerUsePreviewTool == null && BetaCustomToolParam == null && BetaFileSearchTool == null && BetaFunctionShellToolParam == null && BetaFunctionTool == null && BetaImageGenTool == null && BetaMcpTool == null && BetaNamespaceToolParam == null && BetaProgrammaticToolCallingParam == null && BetaResponseVideoReadTool == null && BetaToolSearchToolParam == null && BetaWebSearchPreviewTool == null && BetaWebSearchTool == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            int selectedUnionBranches = 0;
+            if (BetaApplyPatchToolParam != null) selectedUnionBranches++;
+            if (BetaClockToolParam != null) selectedUnionBranches++;
+            if (BetaCodeInterpreterTool != null) selectedUnionBranches++;
+            if (BetaComputerTool != null) selectedUnionBranches++;
+            if (BetaComputerUsePreviewTool != null) selectedUnionBranches++;
+            if (BetaCustomToolParam != null) selectedUnionBranches++;
+            if (BetaFileSearchTool != null) selectedUnionBranches++;
+            if (BetaFunctionShellToolParam != null) selectedUnionBranches++;
+            if (BetaFunctionTool != null) selectedUnionBranches++;
+            if (BetaImageGenTool != null) selectedUnionBranches++;
+            if (BetaMcpTool != null) selectedUnionBranches++;
+            if (BetaNamespaceToolParam != null) selectedUnionBranches++;
+            if (BetaProgrammaticToolCallingParam != null) selectedUnionBranches++;
+            if (BetaResponseVideoReadTool != null) selectedUnionBranches++;
+            if (BetaToolSearchToolParam != null) selectedUnionBranches++;
+            if (BetaWebSearchPreviewTool != null) selectedUnionBranches++;
+            if (BetaWebSearchTool != null) selectedUnionBranches++;
+            if (BetaApplyPatchToolParam != null && selectedUnionBranches == 1) { if (BetaApplyPatchToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaApplyPatchToolParam); return; }
+            if (BetaClockToolParam != null && selectedUnionBranches == 1) { if (BetaClockToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaClockToolParam); return; }
+            if (BetaCodeInterpreterTool != null && selectedUnionBranches == 1) { if (BetaCodeInterpreterTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaCodeInterpreterTool); return; }
+            if (BetaComputerTool != null && selectedUnionBranches == 1) { if (BetaComputerTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaComputerTool); return; }
+            if (BetaComputerUsePreviewTool != null && selectedUnionBranches == 1) { if (BetaComputerUsePreviewTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaComputerUsePreviewTool); return; }
+            if (BetaCustomToolParam != null && selectedUnionBranches == 1) { if (BetaCustomToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaCustomToolParam); return; }
+            if (BetaFileSearchTool != null && selectedUnionBranches == 1) { if (BetaFileSearchTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaFileSearchTool); return; }
+            if (BetaFunctionShellToolParam != null && selectedUnionBranches == 1) { if (BetaFunctionShellToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaFunctionShellToolParam); return; }
+            if (BetaFunctionTool != null && selectedUnionBranches == 1) { if (BetaFunctionTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaFunctionTool); return; }
+            if (BetaImageGenTool != null && selectedUnionBranches == 1) { if (BetaImageGenTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaImageGenTool); return; }
+            if (BetaMcpTool != null && selectedUnionBranches == 1) { if (BetaMcpTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaMcpTool); return; }
+            if (BetaNamespaceToolParam != null && selectedUnionBranches == 1) { if (BetaNamespaceToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaNamespaceToolParam); return; }
+            if (BetaProgrammaticToolCallingParam != null && selectedUnionBranches == 1) { if (BetaProgrammaticToolCallingParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaProgrammaticToolCallingParam); return; }
+            if (BetaResponseVideoReadTool != null && selectedUnionBranches == 1) { if (BetaResponseVideoReadTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaResponseVideoReadTool); return; }
+            if (BetaToolSearchToolParam != null && selectedUnionBranches == 1) { if (BetaToolSearchToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaToolSearchToolParam); return; }
+            if (BetaWebSearchPreviewTool != null && selectedUnionBranches == 1) { if (BetaWebSearchPreviewTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaWebSearchPreviewTool); return; }
+            if (BetaWebSearchTool != null && selectedUnionBranches == 1) { if (BetaWebSearchTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, BetaWebSearchTool); return; }
+
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("type", Type);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(BetaApplyPatchToolParam != null)
+            {
+                if (BetaApplyPatchToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaApplyPatchToolParam>(null, BetaApplyPatchToolParam);
+            }
+            else if(BetaClockToolParam != null)
+            {
+                if (BetaClockToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaClockToolParam>(null, BetaClockToolParam);
+            }
+            else if(BetaCodeInterpreterTool != null)
+            {
+                if (BetaCodeInterpreterTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaCodeInterpreterTool>(null, BetaCodeInterpreterTool);
+            }
+            else if(BetaComputerTool != null)
+            {
+                if (BetaComputerTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerTool>(null, BetaComputerTool);
+            }
+            else if(BetaComputerUsePreviewTool != null)
+            {
+                if (BetaComputerUsePreviewTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaComputerUsePreviewTool>(null, BetaComputerUsePreviewTool);
+            }
+            else if(BetaCustomToolParam != null)
+            {
+                if (BetaCustomToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaCustomToolParam>(null, BetaCustomToolParam);
+            }
+            else if(BetaFileSearchTool != null)
+            {
+                if (BetaFileSearchTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaFileSearchTool>(null, BetaFileSearchTool);
+            }
+            else if(BetaFunctionShellToolParam != null)
+            {
+                if (BetaFunctionShellToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionShellToolParam>(null, BetaFunctionShellToolParam);
+            }
+            else if(BetaFunctionTool != null)
+            {
+                if (BetaFunctionTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaFunctionTool>(null, BetaFunctionTool);
+            }
+            else if(BetaImageGenTool != null)
+            {
+                if (BetaImageGenTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaImageGenTool>(null, BetaImageGenTool);
+            }
+            else if(BetaMcpTool != null)
+            {
+                if (BetaMcpTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaMcpTool>(null, BetaMcpTool);
+            }
+            else if(BetaNamespaceToolParam != null)
+            {
+                if (BetaNamespaceToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaNamespaceToolParam>(null, BetaNamespaceToolParam);
+            }
+            else if(BetaProgrammaticToolCallingParam != null)
+            {
+                if (BetaProgrammaticToolCallingParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaProgrammaticToolCallingParam>(null, BetaProgrammaticToolCallingParam);
+            }
+            else if(BetaResponseVideoReadTool != null)
+            {
+                if (BetaResponseVideoReadTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaResponseVideoReadTool>(null, BetaResponseVideoReadTool);
+            }
+            else if(BetaToolSearchToolParam != null)
+            {
+                if (BetaToolSearchToolParam is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaToolSearchToolParam>(null, BetaToolSearchToolParam);
+            }
+            else if(BetaWebSearchPreviewTool != null)
+            {
+                if (BetaWebSearchPreviewTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchPreviewTool>(null, BetaWebSearchPreviewTool);
+            }
+            else if(BetaWebSearchTool != null)
+            {
+                if (BetaWebSearchTool is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.OpenAI.OpenApiClient.Models.BetaWebSearchTool>(null, BetaWebSearchTool);
+            }
         }
     }
 }

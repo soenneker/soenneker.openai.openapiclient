@@ -51,22 +51,22 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The applied input type(s) for the category &apos;harassment&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? Harassment { get => _explicitNullValueHarassment; set { _explicitNullValueHarassment = value; AdditionalData?.Remove("harassment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment"); else _explicitNullProperties?.Remove("harassment"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? _explicitNullValueHarassment = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem?>? Harassment { get => _explicitNullValueHarassment; set { _explicitNullValueHarassment = value; AdditionalData?.Remove("harassment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment"); else _explicitNullProperties?.Remove("harassment"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem?>? _explicitNullValueHarassment = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> Harassment { get => _explicitNullValueHarassment; set { _explicitNullValueHarassment = value; AdditionalData?.Remove("harassment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment"); else _explicitNullProperties?.Remove("harassment"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> _explicitNullValueHarassment = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem?> Harassment { get => _explicitNullValueHarassment; set { _explicitNullValueHarassment = value; AdditionalData?.Remove("harassment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment"); else _explicitNullProperties?.Remove("harassment"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem?> _explicitNullValueHarassment = default!;
 #endif
         /// <summary>The applied input type(s) for the category &apos;harassment/threatening&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? HarassmentThreatening { get => _explicitNullValueHarassmentThreatening; set { _explicitNullValueHarassmentThreatening = value; AdditionalData?.Remove("harassment/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment/threatening"); else _explicitNullProperties?.Remove("harassment/threatening"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? _explicitNullValueHarassmentThreatening = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem?>? HarassmentThreatening { get => _explicitNullValueHarassmentThreatening; set { _explicitNullValueHarassmentThreatening = value; AdditionalData?.Remove("harassment/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment/threatening"); else _explicitNullProperties?.Remove("harassment/threatening"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem?>? _explicitNullValueHarassmentThreatening = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> HarassmentThreatening { get => _explicitNullValueHarassmentThreatening; set { _explicitNullValueHarassmentThreatening = value; AdditionalData?.Remove("harassment/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment/threatening"); else _explicitNullProperties?.Remove("harassment/threatening"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> _explicitNullValueHarassmentThreatening = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem?> HarassmentThreatening { get => _explicitNullValueHarassmentThreatening; set { _explicitNullValueHarassmentThreatening = value; AdditionalData?.Remove("harassment/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("harassment/threatening"); else _explicitNullProperties?.Remove("harassment/threatening"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem?> _explicitNullValueHarassmentThreatening = default!;
 #endif
         /// <summary>The applied input type(s) for the category &apos;hate&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,32 +81,32 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The applied input type(s) for the category &apos;hate/threatening&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? HateThreatening { get => _explicitNullValueHateThreatening; set { _explicitNullValueHateThreatening = value; AdditionalData?.Remove("hate/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hate/threatening"); else _explicitNullProperties?.Remove("hate/threatening"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? _explicitNullValueHateThreatening = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem?>? HateThreatening { get => _explicitNullValueHateThreatening; set { _explicitNullValueHateThreatening = value; AdditionalData?.Remove("hate/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hate/threatening"); else _explicitNullProperties?.Remove("hate/threatening"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem?>? _explicitNullValueHateThreatening = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> HateThreatening { get => _explicitNullValueHateThreatening; set { _explicitNullValueHateThreatening = value; AdditionalData?.Remove("hate/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hate/threatening"); else _explicitNullProperties?.Remove("hate/threatening"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> _explicitNullValueHateThreatening = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem?> HateThreatening { get => _explicitNullValueHateThreatening; set { _explicitNullValueHateThreatening = value; AdditionalData?.Remove("hate/threatening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hate/threatening"); else _explicitNullProperties?.Remove("hate/threatening"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem?> _explicitNullValueHateThreatening = default!;
 #endif
         /// <summary>The applied input type(s) for the category &apos;illicit&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? Illicit { get => _explicitNullValueIllicit; set { _explicitNullValueIllicit = value; AdditionalData?.Remove("illicit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit"); else _explicitNullProperties?.Remove("illicit"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? _explicitNullValueIllicit = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem?>? Illicit { get => _explicitNullValueIllicit; set { _explicitNullValueIllicit = value; AdditionalData?.Remove("illicit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit"); else _explicitNullProperties?.Remove("illicit"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem?>? _explicitNullValueIllicit = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> Illicit { get => _explicitNullValueIllicit; set { _explicitNullValueIllicit = value; AdditionalData?.Remove("illicit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit"); else _explicitNullProperties?.Remove("illicit"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> _explicitNullValueIllicit = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem?> Illicit { get => _explicitNullValueIllicit; set { _explicitNullValueIllicit = value; AdditionalData?.Remove("illicit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit"); else _explicitNullProperties?.Remove("illicit"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem?> _explicitNullValueIllicit = default!;
 #endif
         /// <summary>The applied input type(s) for the category &apos;illicit/violent&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? IllicitViolent { get => _explicitNullValueIllicitViolent; set { _explicitNullValueIllicitViolent = value; AdditionalData?.Remove("illicit/violent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit/violent"); else _explicitNullProperties?.Remove("illicit/violent"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? _explicitNullValueIllicitViolent = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem?>? IllicitViolent { get => _explicitNullValueIllicitViolent; set { _explicitNullValueIllicitViolent = value; AdditionalData?.Remove("illicit/violent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit/violent"); else _explicitNullProperties?.Remove("illicit/violent"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem?>? _explicitNullValueIllicitViolent = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> IllicitViolent { get => _explicitNullValueIllicitViolent; set { _explicitNullValueIllicitViolent = value; AdditionalData?.Remove("illicit/violent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit/violent"); else _explicitNullProperties?.Remove("illicit/violent"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> _explicitNullValueIllicitViolent = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem?> IllicitViolent { get => _explicitNullValueIllicitViolent; set { _explicitNullValueIllicitViolent = value; AdditionalData?.Remove("illicit/violent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illicit/violent"); else _explicitNullProperties?.Remove("illicit/violent"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem?> _explicitNullValueIllicitViolent = default!;
 #endif
         /// <summary>The applied input type(s) for the category &apos;self-harm&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -151,12 +151,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <summary>The applied input type(s) for the category &apos;sexual/minors&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? SexualMinors { get => _explicitNullValueSexualMinors; set { _explicitNullValueSexualMinors = value; AdditionalData?.Remove("sexual/minors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sexual/minors"); else _explicitNullProperties?.Remove("sexual/minors"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?>? _explicitNullValueSexualMinors = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem?>? SexualMinors { get => _explicitNullValueSexualMinors; set { _explicitNullValueSexualMinors = value; AdditionalData?.Remove("sexual/minors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sexual/minors"); else _explicitNullProperties?.Remove("sexual/minors"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem?>? _explicitNullValueSexualMinors = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> SexualMinors { get => _explicitNullValueSexualMinors; set { _explicitNullValueSexualMinors = value; AdditionalData?.Remove("sexual/minors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sexual/minors"); else _explicitNullProperties?.Remove("sexual/minors"); } }
-        private List<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem?> _explicitNullValueSexualMinors = default!;
+        public List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem?> SexualMinors { get => _explicitNullValueSexualMinors; set { _explicitNullValueSexualMinors = value; AdditionalData?.Remove("sexual/minors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sexual/minors"); else _explicitNullProperties?.Remove("sexual/minors"); } }
+        private List<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem?> _explicitNullValueSexualMinors = default!;
 #endif
         /// <summary>The applied input type(s) for the category &apos;violence&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -201,19 +201,19 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
-                { "harassment", n => { Harassment = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
-                { "harassment/threatening", n => { HarassmentThreatening = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
+                { "harassment", n => { Harassment = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem>()?.AsList(); } },
+                { "harassment/threatening", n => { HarassmentThreatening = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem>()?.AsList(); } },
                 { "hate", n => { Hate = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
-                { "hate/threatening", n => { HateThreatening = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
-                { "illicit", n => { Illicit = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
-                { "illicit/violent", n => { IllicitViolent = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
+                { "hate/threatening", n => { HateThreatening = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem>()?.AsList(); } },
+                { "illicit", n => { Illicit = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem>()?.AsList(); } },
+                { "illicit/violent", n => { IllicitViolent = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem>()?.AsList(); } },
                 { "self-harm", n => { SelfHarm = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem>()?.AsList(); } },
                 { "self-harm/instructions", n => { SelfHarmInstructions = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem>()?.AsList(); } },
                 { "self-harm/intent", n => { SelfHarmIntent = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem>()?.AsList(); } },
                 { "sexual", n => { Sexual = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem>()?.AsList(); } },
-                { "sexual/minors", n => { SexualMinors = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>()?.AsList(); } },
+                { "sexual/minors", n => { SexualMinors = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem>()?.AsList(); } },
                 { "violence", n => { Violence = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem>()?.AsList(); } },
                 { "violence/graphic", n => { ViolenceGraphic = n.GetCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem>()?.AsList(); } },
             };
@@ -225,17 +225,17 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("harassment", Harassment);
-            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("harassment/threatening", HarassmentThreatening);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem>("harassment", Harassment);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem>("harassment/threatening", HarassmentThreatening);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("hate", Hate);
-            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("hate/threatening", HateThreatening);
-            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("illicit", Illicit);
-            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("illicit/violent", IllicitViolent);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem>("hate/threatening", HateThreatening);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem>("illicit", Illicit);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem>("illicit/violent", IllicitViolent);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem>("self-harm", SelfHarm);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem>("self-harm/instructions", SelfHarmInstructions);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem>("self-harm/intent", SelfHarmIntent);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem>("sexual", Sexual);
-            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.TextItem>("sexual/minors", SexualMinors);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem>("sexual/minors", SexualMinors);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem>("violence", Violence);
             writer.WriteCollectionOfEnumValues<global::Soenneker.OpenAI.OpenApiClient.Models.CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem>("violence/graphic", ViolenceGraphic);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

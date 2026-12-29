@@ -42,8 +42,8 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         private string _explicitNullValueEventType = default!;
 #endif
         /// <summary>The object type, which is always webhook_endpoint.test.</summary>
-        public global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; AdditionalData?.Remove("object"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
-        private global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestObject? _explicitNullValueObject = default!;
+        public global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestResultResourceObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; AdditionalData?.Remove("object"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
+        private global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestResultResourceObject? _explicitNullValueObject = default!;
         /// <summary>The HTTP status code returned by the endpoint.</summary>
         public int? StatusCode { get => _explicitNullValueStatusCode; set { _explicitNullValueStatusCode = value; AdditionalData?.Remove("status_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_code"); else _explicitNullProperties?.Remove("status_code"); } }
         private int? _explicitNullValueStatusCode = default!;
@@ -84,10 +84,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "event_type", n => { EventType = n.GetStringValue(); } },
-                { "object", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestObject>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueObject = default; _explicitNullProperties?.Remove("object"); AdditionalData["object"] = unknown; } else { Object = parsed; AdditionalData.Remove("object"); } } },
+                { "object", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestResultResourceObject>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueObject = default; _explicitNullProperties?.Remove("object"); AdditionalData["object"] = unknown; } else { Object = parsed; AdditionalData.Remove("object"); } } },
                 { "status_code", n => { StatusCode = n.GetIntValue(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "webhook_endpoint_id", n => { WebhookEndpointId = n.GetStringValue(); } },
@@ -101,7 +101,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("event_type", EventType);
-            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestObject>("object", Object);
+            writer.WriteEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.WebhookEndpointTestResultResourceObject>("object", Object);
             writer.WriteIntValue("status_code", StatusCode);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("webhook_endpoint_id", WebhookEndpointId);

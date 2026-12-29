@@ -19,6 +19,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
     public partial class WithEvalItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The runs property</summary>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Evals.Item.Runs.RunsRequestBuilder Runs
         {
             get => new global::Soenneker.OpenAI.OpenApiClient.Evals.Item.Runs.RunsRequestBuilder(PathParameters, RequestAdapter);
@@ -40,7 +41,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
         {
         }
         /// <summary>
-        /// Delete an evaluation.
+        /// Delete an evaluation.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.DeleteEval200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -48,6 +49,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.DeleteEval200Response?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -69,13 +71,14 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.DeleteEval200Response>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.DeleteEval200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get an evaluation by ID.
+        /// Get an evaluation by ID.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.Eval"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.Eval?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,7 +99,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.Eval>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.Eval.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update certain properties of an evaluation.
+        /// Update certain properties of an evaluation.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.Eval"/></returns>
         /// <param name="body">The request body</param>
@@ -105,6 +108,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.Eval?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateEvalRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -127,10 +131,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.Eval>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.Eval.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an evaluation.
+        /// Delete an evaluation.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -146,10 +151,11 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get an evaluation by ID.
+        /// Get an evaluation by ID.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -165,11 +171,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update certain properties of an evaluation.
+        /// Update certain properties of an evaluation.The Evals API shut down on November 30, 2026.[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.UpdateEvalRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -191,6 +198,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Evals.Item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Evals.Item.WithEvalItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Evals.Item.WithEvalItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Evals.Item.WithEvalItemRequestBuilder(rawUrl, RequestAdapter);

@@ -34,7 +34,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate
         {
         }
         /// <summary>
-        /// Validate a grader.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).Validate a grader.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Models.ValidateGraderResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -42,6 +42,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.OpenAI.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.OpenAI.OpenApiClient.Models.ValidateGraderResponse?> PostAsync(global::Soenneker.OpenAI.OpenApiClient.Models.ValidateGraderRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -63,11 +64,12 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate
             return await RequestAdapter.SendAsync<global::Soenneker.OpenAI.OpenApiClient.Models.ValidateGraderResponse>(requestInfo, global::Soenneker.OpenAI.OpenApiClient.Models.ValidateGraderResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Validate a grader.
+        /// This operation shut down for self-serve fine-tuning on December 15, 2026.Existing fine-tuned models can serve requests until their base model shuts down.See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).Validate a grader.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.OpenAI.OpenApiClient.Models.ValidateGraderRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -89,6 +91,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate.ValidateRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate.ValidateRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenAI.OpenApiClient.Fine_tuning.Alpha.Graders.Validate.ValidateRequestBuilder(rawUrl, RequestAdapter);

@@ -95,7 +95,7 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "evaluation_metric", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenAI.OpenApiClient.Models.EvalGraderTextSimilarityEvaluationMetric>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEvaluationMetric = default; _explicitNullProperties?.Remove("evaluation_metric"); AdditionalData["evaluation_metric"] = unknown; } else { EvaluationMetric = parsed; AdditionalData.Remove("evaluation_metric"); } } },
                 { "input", n => { Input = n.GetStringValue(); } },

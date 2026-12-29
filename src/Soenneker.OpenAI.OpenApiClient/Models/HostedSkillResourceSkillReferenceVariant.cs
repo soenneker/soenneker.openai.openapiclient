@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// A skill installed from the Skills API.
+    /// A skill installed by reference.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class HostedSkillResourceSkillReferenceVariant : global::Soenneker.OpenAI.OpenApiClient.Models.HostedSkillResource, IParsable

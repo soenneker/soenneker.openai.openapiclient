@@ -36,5 +36,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         ApiSource,
         #pragma warning restore CS1591
+        [EnumMember(Value = "completion_window")]
+        #pragma warning disable CS1591
+        CompletionWindow,
+        #pragma warning restore CS1591
     }
 }

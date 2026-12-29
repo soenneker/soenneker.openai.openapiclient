@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
-    /// <summary>The amount of reasoning effort the model should use.</summary>
+    /// <summary>The amount of reasoning effort the model should use. Use `persistent` on supported models in V2 sessions to keep working without a fixed reasoning budget. This mode does not set a deadline.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ReasoningEffortParam
     {
@@ -34,6 +34,10 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         [EnumMember(Value = "max")]
         #pragma warning disable CS1591
         Max,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "persistent")]
+        #pragma warning disable CS1591
+        Persistent,
         #pragma warning restore CS1591
     }
 }

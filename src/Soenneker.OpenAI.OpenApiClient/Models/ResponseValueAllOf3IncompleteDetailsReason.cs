@@ -23,5 +23,9 @@ namespace Soenneker.OpenAI.OpenApiClient.Models
         #pragma warning disable CS1591
         Steered,
         #pragma warning restore CS1591
+        [EnumMember(Value = "reasoning_deadline_exceeded")]
+        #pragma warning disable CS1591
+        ReasoningDeadlineExceeded,
+        #pragma warning restore CS1591
     }
 }
