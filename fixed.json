@@ -4399,7 +4399,7 @@
               "python": "from openai import OpenAI\nclient = OpenAI()\n\nclient.files.list()\n",
               "javascript": "import OpenAI from \u0022openai\u0022;\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const list = await openai.files.list();\n\n  for await (const file of list) {\n    console.log(file);\n  }\n}\n\nmain();"
             },
-            "response": "{\n  \u0022object\u0022: \u0022list\u0022,\n  \u0022data\u0022: [\n    {\n      \u0022id\u0022: \u0022file-abc123\u0022,\n      \u0022object\u0022: \u0022file\u0022,\n      \u0022bytes\u0022: 175,\n      \u0022created_at\u0022: 1613677385,\n      \u0022expires_at\u0022: 1677614202,\n      \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n      \u0022purpose\u0022: \u0022assistants\u0022,\n      \u0022status\u0022: \u0022processed\u0022\n    },\n    {\n      \u0022id\u0022: \u0022file-abc456\u0022,\n      \u0022object\u0022: \u0022file\u0022,\n      \u0022bytes\u0022: 140,\n      \u0022created_at\u0022: 1613779121,\n      \u0022expires_at\u0022: 1677614202,\n      \u0022filename\u0022: \u0022puppy.jsonl\u0022,\n      \u0022purpose\u0022: \u0022fine-tune\u0022,\n      \u0022status\u0022: \u0022processed\u0022\n    }\n  ],\n  \u0022first_id\u0022: \u0022file-abc123\u0022,\n  \u0022last_id\u0022: \u0022file-abc456\u0022,\n  \u0022has_more\u0022: false\n}\n"
+            "response": "{\n  \u0022object\u0022: \u0022list\u0022,\n  \u0022data\u0022: [\n    {\n      \u0022id\u0022: \u0022file-abc123\u0022,\n      \u0022object\u0022: \u0022file\u0022,\n      \u0022bytes\u0022: 120000,\n      \u0022created_at\u0022: 1677610602,\n      \u0022expires_at\u0022: 1680202602,\n      \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n      \u0022purpose\u0022: \u0022user_data\u0022,\n      \u0022status\u0022: \u0022processed\u0022\n    },\n    {\n      \u0022id\u0022: \u0022file-abc456\u0022,\n      \u0022object\u0022: \u0022file\u0022,\n      \u0022bytes\u0022: 140,\n      \u0022created_at\u0022: 1613779121,\n      \u0022expires_at\u0022: 1677614202,\n      \u0022filename\u0022: \u0022puppy.jsonl\u0022,\n      \u0022purpose\u0022: \u0022fine-tune\u0022,\n      \u0022status\u0022: \u0022processed\u0022\n    }\n  ],\n  \u0022first_id\u0022: \u0022file-abc123\u0022,\n  \u0022last_id\u0022: \u0022file-abc456\u0022,\n  \u0022has_more\u0022: false\n}\n"
           }
         }
       },
@@ -4408,13 +4408,21 @@
           "Files"
         ],
         "summary": "Upload file",
-        "description": "Upload a file that can be used across various endpoints. Individual files\ncan be up to 512 MB, and each project can store up to 2.5 TB of files in\ntotal. There is no organization-wide storage limit. Uploads to this\nendpoint are rate-limited to 1,000 requests per minute per authenticated\nuser.\n\n- The Assistants API supports files up to 2 million tokens and of specific\n  file types. See the [Assistants Tools guide](https://developers.openai.com/api/docs/guides/tools) for\n  details.\n- The Fine-tuning API only supports \u0060.jsonl\u0060 files. The input also has\n  certain required formats for fine-tuning\n  [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) or\n  [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) models.\n- The Batch API only supports \u0060.jsonl\u0060 files up to 200 MB in size. The input\n  also has a specific required\n  [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file).\n- For Retrieval or \u0060file_search\u0060 ingestion, upload files here first. If\n  you need to attach multiple uploaded files to the same vector store, use\n  [\u0060/vector_stores/{vector_store_id}/file_batches\u0060](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create)\n  instead of attaching them one by one. Vector store attachment has separate\n  limits from file upload, including 2,000 attached files per minute per\n  organization.\n\nPlease [contact us](https://help.openai.com/) if you need to increase these\nstorage limits.\n",
+        "description": "Upload a file that can be used across various endpoints. Individual files\ncan be up to 512 MB, and each project can store up to 2.5 TB of files in\ntotal. There is no organization-wide storage limit. Uploads to this\nendpoint are rate-limited to 1,000 requests per minute per authenticated\nuser.\n\n- To use a PDF as [file input](https://developers.openai.com/api/docs/guides/file-inputs) in the\n  Responses API, set \u0060purpose\u0060 to \u0060user_data\u0060. Pass the returned \u0060id\u0060 as\n  the \u0060file_id\u0060 of an \u0060input_file\u0060 content item.\n  By default, \u0060user_data\u0060 files persist until deleted. Set \u0060expires_after\u0060\n  to delete the file automatically after a specified interval.\n- Uploads with the legacy \u0060fine-tune\u0060 purpose require a \u0060.jsonl\u0060 file.\n- The Batch API only supports \u0060.jsonl\u0060 files up to 200 MB in size. The input\n  also has a specific required\n  [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file).\n- For Retrieval or \u0060file_search\u0060 ingestion, upload files here first. If\n  you need to attach multiple uploaded files to the same vector store, use\n  [\u0060/vector_stores/{vector_store_id}/file_batches\u0060](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create)\n  instead of attaching them one by one. Vector store attachment has separate\n  limits from file upload, including 2,000 attached files per minute per\n  organization.\n\nPlease [contact us](https://help.openai.com/) if you need to increase these\nstorage limits.\n",
         "operationId": "CreateFile",
         "requestBody": {
           "content": {
             "multipart/form-data": {
               "schema": {
                 "$ref": "#/components/schemas/CreateFileRequest"
+              },
+              "example": {
+                "file": "\u003Cbinary PDF file\u003E",
+                "purpose": "user_data",
+                "expires_after": {
+                  "anchor": "created_at",
+                  "seconds": 2592000
+                }
               }
             }
           },
@@ -4466,11 +4474,11 @@
           "group": "files",
           "examples": {
             "request": {
-              "curl": "curl https://api.openai.com/v1/files \\\n  -H \u0022Authorization: Bearer $OPENAI_API_KEY\u0022 \\\n  -F purpose=\u0022fine-tune\u0022 \\\n  -F file=\u0022@mydata.jsonl\u0022 \\\n  -F \u0027expires_after[anchor]=created_at\u0027 \\\n  -F \u0027expires_after[seconds]=2592000\u0027\n",
-              "python": "from openai import OpenAI\nclient = OpenAI()\n\nclient.files.create(\n  file=open(\u0022mydata.jsonl\u0022, \u0022rb\u0022),\n  purpose=\u0022fine-tune\u0022,\n  expires_after={\n    \u0022anchor\u0022: \u0022created_at\u0022,\n    \u0022seconds\u0022: 2592000\n  }\n)\n",
-              "javascript": "import fs from \u0022fs\u0022;\nimport OpenAI from \u0022openai\u0022;\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const file = await openai.files.create({\n    file: fs.createReadStream(\u0022mydata.jsonl\u0022),\n    purpose: \u0022fine-tune\u0022,\n    expires_after: {\n      anchor: \u0022created_at\u0022,\n      seconds: 2592000\n    }\n  });\n\n  console.log(file);\n}\n\nmain();"
+              "curl": "curl https://api.openai.com/v1/files \\\n  -H \u0022Authorization: Bearer $OPENAI_API_KEY\u0022 \\\n  -F purpose=\u0022user_data\u0022 \\\n  -F file=\u0022@salesOverview.pdf\u0022 \\\n  -F \u0027expires_after[anchor]=created_at\u0027 \\\n  -F \u0027expires_after[seconds]=2592000\u0027\n",
+              "python": "from openai import OpenAI\nclient = OpenAI()\n\nwith open(\u0022salesOverview.pdf\u0022, \u0022rb\u0022) as pdf:\n    file = client.files.create(\n        file=pdf,\n        purpose=\u0022user_data\u0022,\n        expires_after={\u0022anchor\u0022: \u0022created_at\u0022, \u0022seconds\u0022: 2592000},\n    )\n\nprint(file.id)\n",
+              "javascript": "import fs from \u0022fs\u0022;\nimport OpenAI, { toStreamingFile } from \u0022openai\u0022;\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const file = await openai.files.create({\n    file: toStreamingFile(fs.createReadStream(\u0022salesOverview.pdf\u0022), \u0022salesOverview.pdf\u0022, {\n      type: \u0022application/pdf\u0022,\n    }),\n    purpose: \u0022user_data\u0022,\n    expires_after: {\n      anchor: \u0022created_at\u0022,\n      seconds: 2592000\n    }\n  });\n\n  console.log(file.id);\n}\n\nmain();"
             },
-            "response": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022mydata.jsonl\u0022,\n  \u0022purpose\u0022: \u0022fine-tune\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
+            "response": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n  \u0022purpose\u0022: \u0022user_data\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
           }
         }
       }
@@ -4596,7 +4604,7 @@
               "python": "from openai import OpenAI\nclient = OpenAI()\n\nclient.files.retrieve(\u0022file-abc123\u0022)\n",
               "javascript": "import OpenAI from \u0022openai\u0022;\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const file = await openai.files.retrieve(\u0022file-abc123\u0022);\n\n  console.log(file);\n}\n\nmain();"
             },
-            "response": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022mydata.jsonl\u0022,\n  \u0022purpose\u0022: \u0022fine-tune\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
+            "response": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n  \u0022purpose\u0022: \u0022user_data\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
           }
         }
       }
@@ -50663,7 +50671,7 @@
         "description": "The \u0060File\u0060 object represents a document that has been uploaded to OpenAI.",
         "x-oaiMeta": {
           "name": "The file object",
-          "example": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n  \u0022purpose\u0022: \u0022assistants\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
+          "example": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n  \u0022purpose\u0022: \u0022user_data\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
         }
       },
       "OrganizationCertificate": {
@@ -99123,7 +99131,7 @@
         "description": "The ready File object after the Upload is completed.",
         "x-oaiMeta": {
           "name": "The file object",
-          "example": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n  \u0022purpose\u0022: \u0022assistants\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
+          "example": "{\n  \u0022id\u0022: \u0022file-abc123\u0022,\n  \u0022object\u0022: \u0022file\u0022,\n  \u0022bytes\u0022: 120000,\n  \u0022created_at\u0022: 1677610602,\n  \u0022expires_at\u0022: 1680202602,\n  \u0022filename\u0022: \u0022salesOverview.pdf\u0022,\n  \u0022purpose\u0022: \u0022user_data\u0022,\n  \u0022status\u0022: \u0022processed\u0022\n}\n"
         },
         "x-client-original-nullable-union": {
           "anyOf": [
@@ -118344,7 +118352,8 @@
           "evals"
         ],
         "type": "string",
-        "description": "The intended purpose of the uploaded file. One of:\n- \u0060assistants\u0060: Used in the Assistants API\n- \u0060batch\u0060: Used in the Batch API\n- \u0060fine-tune\u0060: Used for fine-tuning\n- \u0060vision\u0060: Images used for vision fine-tuning\n- \u0060user_data\u0060: Flexible file type for any purpose\n- \u0060evals\u0060: Used for eval data sets\n",
+        "description": "The intended purpose of the uploaded file. Use \u0060user_data\u0060 for\n[file inputs](https://developers.openai.com/api/docs/guides/file-inputs) and \u0060batch\u0060 for\n[Batch API](https://developers.openai.com/api/docs/guides/batch) input files.\n",
+        "example": "user_data",
         "x-ms-enum": {
           "name": "CreateFileRequestPurpose",
           "modelAsString": false,
