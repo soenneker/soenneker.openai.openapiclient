@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenAI.OpenApiClient.Models
 {
     /// <summary>
-    /// Text, image, file, or audio output of the custom tool call.
+    /// Text, image, file, or audio output of the function call.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FunctionAndCustomToolCallOutput : IAdditionalDataHolder, IParsable
